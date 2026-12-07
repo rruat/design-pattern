@@ -11,7 +11,7 @@
         <style>
             /* Cor única de todas as bordas e linhas: altere aqui */
             :root {
-                --line-color: gray;
+                --line-color: #ccc;
             }
             .material-symbols-outlined {
                 font-variation-settings:
@@ -22,6 +22,12 @@
             }
             [hidden] {
                 display: none !important;
+            }
+            /* Sem setas nas barras de rolagem */
+            ::-webkit-scrollbar-button {
+                display: none;
+                width: 0;
+                height: 0;
             }
             * {
                 box-sizing: border-box;
@@ -34,7 +40,7 @@
                 display: grid;
                 height: 100dvh;
                 grid-template-columns: 200px 1fr;
-                grid-template-rows: 48px 1fr 48px;
+                grid-template-rows: 48px minmax(0, 1fr) 48px;
                 gap: 0;
                 grid-template-areas:
                     'm-header m-header'
@@ -152,9 +158,13 @@
             .m-main {
                 display: grid;
                 grid-area: m-main;
+                grid-template-rows: minmax(0, 1fr);
+                min-height: 0;
                 #m-section {
                     display: grid;
                     position: relative;
+                    min-height: 0;
+                    grid-template-rows: minmax(0, 1fr);
                     grid-template-columns: var(--pane-1-w, 300px) 1fr var(--pane-3-w, 240px);
                     gap: 4px;
                     .m-pane {
@@ -192,7 +202,8 @@
             #m-section[data-layout="2"] > #m-resizer-2 {
                 display: none;
             }
-            #m-section[data-layout="2"] #m-open-props {
+            /* O botão "Abrir propriedades" aparece sempre que o 2º painel está visível; some com o 3º aberto */
+            #m-section[data-third="open"] #m-open-props {
                 display: none;
             }
             /* Modo 3: começa com Lista + Documento; o botão do Documento abre o terceiro painel */
@@ -295,6 +306,7 @@
                 flex-direction: column;
                 gap: 8px;
                 padding: 12px;
+                min-height: 0;
                 overflow-y: auto;
             }
             .m-card {
@@ -390,6 +402,330 @@
             .m-row.is-selected .m-row-actions {
                 opacity: 1;
             }
+            /* Explorador: caminho da pasta atual */
+            .m-crumb {
+                font-size: 12px;
+                color: #5f6368;
+                padding: 0 4px 4px;
+            }
+            /* Kanban: colunas com rolagem horizontal; cards são selecionáveis */
+            .m-kanban {
+                display: flex;
+                align-items: stretch;
+                gap: 0;
+                min-width: 0;
+                overflow-x: auto;
+            }
+            .m-kanban-col {
+                flex: 0 0 340px;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                min-width: 0;
+                padding: 0 12px;
+            }
+            .m-kanban-col:first-child {
+                padding-left: 0;
+            }
+            .m-kanban-col:last-child {
+                padding-right: 0;
+            }
+            /* Divisor vertical entre colunas */
+            .m-kanban-col + .m-kanban-col {
+                border-left: solid 1px var(--line-color);
+            }
+            .m-kanban-head {
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+                color: #5f6368;
+                text-transform: uppercase;
+                padding: 0 4px;
+            }
+            .m-kanban-card {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                padding: 10px 12px;
+                border: solid 1px var(--line-color);
+                border-radius: 12px;
+            }
+            .m-kanban-card.is-selected {
+                background: #e0e0e0;
+            }
+            .m-kanban-card .m-action {
+                align-self: flex-start;
+                margin-top: 6px;
+            }
+            .m-kanban-title {
+                font-size: 14px;
+                font-weight: 600;
+                color: #1f1f1f;
+            }
+            /* KPIs: blocos com rótulo e valor */
+            .m-kpis {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 12px;
+            }
+            .m-kpi {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                padding: 14px;
+                border: solid 1px var(--line-color);
+                border-radius: 16px;
+            }
+            .m-kpi-label {
+                font-size: 12px;
+                font-weight: 500;
+                color: #5f6368;
+            }
+            .m-kpi-value {
+                font-size: 22px;
+                font-weight: 600;
+                color: #1f1f1f;
+            }
+            /* Dashboard do Início */
+            .m-dash {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                padding: 4px;
+            }
+            .m-dash-kpis {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+            .m-kpi-delta {
+                font-size: 12px;
+                color: #5f6368;
+            }
+            .m-dash-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 12px;
+            }
+            .m-dash-wide {
+                grid-column: 1 / -1;
+            }
+            .m-dash-card {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 14px;
+                border: solid 1px var(--line-color);
+                border-radius: 16px;
+            }
+            .m-dash-title {
+                font-size: 14px;
+                font-weight: 600;
+                color: #1f1f1f;
+            }
+            .m-dash-bars {
+                display: flex;
+                align-items: flex-end;
+                gap: 10px;
+                height: 150px;
+            }
+            .m-dash-bar {
+                flex: 1;
+                height: 100%;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                align-items: center;
+                gap: 4px;
+            }
+            .m-dash-bar-value {
+                font-size: 12px;
+                font-weight: 600;
+                color: #1f1f1f;
+            }
+            .m-dash-bar-fill {
+                width: 100%;
+                border: solid 1px var(--line-color);
+                border-radius: 8px 8px 0 0;
+                background: #0000000d;
+            }
+            .m-dash-bar-label {
+                font-size: 12px;
+                color: #5f6368;
+            }
+            .m-dash-hbar {
+                display: grid;
+                grid-template-columns: 96px minmax(0, 1fr) 40px;
+                align-items: center;
+                gap: 8px;
+                font-size: 13px;
+                color: #1f1f1f;
+            }
+            .m-dash-hbar-track {
+                height: 10px;
+                border: solid 1px var(--line-color);
+                border-radius: 999px;
+                overflow: hidden;
+            }
+            .m-dash-hbar-fill {
+                height: 100%;
+                background: #5f6368;
+            }
+            .m-dash-hbar-value {
+                text-align: right;
+                font-weight: 600;
+            }
+            .m-dash-agenda-item {
+                display: grid;
+                grid-template-columns: 48px minmax(0, 1fr);
+                gap: 8px;
+                font-size: 13px;
+                color: #1f1f1f;
+            }
+            .m-dash-agenda-time {
+                font-weight: 600;
+            }
+            .m-dash-note {
+                font-size: 12px;
+                color: #5f6368;
+                padding: 0 4px;
+            }
+            /* Documento de texto */
+            .m-doc {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                padding: 4px;
+            }
+            .m-doc-heading {
+                font-size: 16px;
+                font-weight: 600;
+                color: #1f1f1f;
+                margin-bottom: 4px;
+            }
+            .m-doc-sub {
+                font-size: 13px;
+                font-weight: 600;
+                color: #5f6368;
+                margin-top: 8px;
+            }
+            .m-doc-text {
+                font-size: 14px;
+                line-height: 1.5;
+                color: #1f1f1f;
+            }
+            /* O quadro ocupa toda a altura do painel (do divisor até o rodapé); cada coluna rola os próprios cards */
+            #m-pane-1 > main:has(.m-kanban) {
+                overflow: hidden;
+            }
+            .m-list > .m-kanban {
+                flex: 1 1 0;
+                min-height: 0;
+            }
+            .m-kanban-list {
+                flex: 1 1 auto;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                padding: 2px;
+                overflow-y: auto;
+            }
+            /* Terceiro painel: campos em bloco outlined e histórico em linha do tempo */
+            .m-props-heading {
+                font-size: 16px;
+                font-weight: 600;
+                color: #1f1f1f;
+            }
+            .m-props {
+                display: grid;
+                grid-template-columns: auto 1fr;
+                gap: 8px 16px;
+                padding: 12px;
+                border: solid 1px var(--line-color);
+                border-radius: 16px;
+                font-size: 13px;
+            }
+            .m-props dt {
+                color: #5f6368;
+            }
+            .m-props dd {
+                text-align: right;
+                color: #1f1f1f;
+            }
+            .m-timeline {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                margin: 4px 0 0 6px;
+                padding-left: 14px;
+                list-style: none;
+                border-left: solid 1px var(--line-color);
+            }
+            .m-timeline-item {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+            .m-timeline-when {
+                font-size: 11px;
+                color: #5f6368;
+            }
+            .m-timeline-what {
+                font-size: 13px;
+                color: #1f1f1f;
+            }
+            /* Galeria: grade de cards com imagem */
+            .m-gallery {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 12px;
+            }
+            .m-gallery-item {
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                border: solid 1px var(--line-color);
+                border-radius: 16px;
+                background: transparent;
+            }
+            .m-gallery-item.is-selected {
+                border-color: #5f6368;
+            }
+            .m-gallery-media {
+                height: 120px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #0000000d;
+                border-bottom: solid 1px var(--line-color);
+            }
+            .m-gallery-item.is-selected .m-gallery-media {
+                background: #e0e0e0;
+            }
+            .m-gallery-body {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                padding: 12px;
+            }
+            .m-gallery-icon {
+                font-size: 36px;
+                color: #5f6368;
+            }
+            .m-gallery-title {
+                font-size: 14px;
+                font-weight: 600;
+                color: #1f1f1f;
+            }
+            .m-gallery-desc {
+                font-size: 12px;
+                color: #5f6368;
+            }
+            .m-gallery-item .m-action {
+                align-self: flex-start;
+                margin-top: 6px;
+            }
             /* Grupos de itens na lista: título do grupo + bloco de linhas */
             .m-group {
                 display: flex;
@@ -466,6 +802,7 @@
             }
             /* O respiro de 4px fica dentro da main, para animar junto com a coluna */
             #m-main {
+                min-height: 0;
                 grid-template-columns: 0px 1fr;
                 column-gap: 0;
                 padding-left: 4px;
@@ -601,7 +938,7 @@
                 font-size: 12px;
                 color: #5f6368;
             }
-            /* Calendário do mês (sub tela de Mult 2) */
+            /* Calendário do mês (sub tela da Agenda) */
             /* Painéis: a coluna ocupa só a largura do painel e nada vaza para fora dele */
             .m-pane {
                 grid-template-columns: minmax(0, 1fr);
@@ -655,6 +992,11 @@
             .m-cal-blank:nth-child(7n),
             .m-cal-day:nth-child(7n) {
                 border-right: none;
+            }
+            /* Última semana: sem borda inferior, a borda do painel já fecha a grade (evita a linha de 2px) */
+            .m-cal-grid > .m-cal-day:nth-last-child(-n+7),
+            .m-cal-grid > .m-cal-blank:nth-last-child(-n+7) {
+                border-bottom: none;
             }
             .m-cal-day {
                 border-radius: 0;
@@ -842,29 +1184,18 @@
         </header>
         <nav id="m-nav" class="m-nav" data-compact="false">
             <button id="m-nav-toggle" class="m-nav-toggle" type="button" aria-label="Mostrar ou ocultar rótulos da barra" aria-expanded="true" title="Recolher barra"><span id="m-nav-toggle-icon" class="material-symbols-outlined">menu_open</span></button>
-            <button id="m-sub-toggle" type="button" data-menu="mult" aria-pressed="false" title="Mult"><span class="m-nav-pill"><span class="material-symbols-outlined">view_list</span></span><span class="m-nav-label">Mult</span></button>
-            <button id="m-sub-toggle-2" type="button" data-menu="mult2" aria-pressed="false" title="Mult 2"><span class="m-nav-pill"><span class="material-symbols-outlined">format_list_bulleted</span></span><span class="m-nav-label">Mult 2</span></button>
+            <button id="m-home" type="button" aria-pressed="true" title="Início"><span class="m-nav-pill"><span class="material-symbols-outlined">home</span></span><span class="m-nav-label">Início</span></button>
+            <button id="m-sub-toggle" type="button" data-menu="operacoes" aria-pressed="false" title="Operações"><span class="m-nav-pill"><span class="material-symbols-outlined">work</span></span><span class="m-nav-label">Operações</span></button>
+            <button id="m-sub-toggle-2" type="button" data-menu="relatorios" aria-pressed="false" title="Relatórios"><span class="m-nav-pill"><span class="material-symbols-outlined">analytics</span></span><span class="m-nav-label">Relatórios</span></button>
             <button type="button" data-layout="1" aria-pressed="false" title="1 painel"><span class="m-nav-pill"><span class="material-symbols-outlined">crop_square</span></span><span class="m-nav-label">1 painel</span></button>
-            <button type="button" data-layout="2" aria-pressed="true" title="2 painéis"><span class="m-nav-pill"><span class="material-symbols-outlined">view_column</span></span><span class="m-nav-label">2 painéis</span></button>
+            <button type="button" data-layout="2" aria-pressed="false" title="2 painéis"><span class="m-nav-pill"><span class="material-symbols-outlined">view_column</span></span><span class="m-nav-label">2 painéis</span></button>
             <button type="button" data-layout="3" aria-pressed="false" title="3 painéis"><span class="m-nav-pill"><span class="material-symbols-outlined">view_week</span></span><span class="m-nav-label">3 painéis</span></button>
         </nav>
         <main id="m-main" class="m-main">
-            <aside id="m-submenu" class="m-submenu" aria-label="Mult">
+            <aside id="m-submenu" class="m-submenu" aria-label="Submenu">
                 <div class="m-sub-header">
-                    <span class="m-sub-heading">Mult</span>
+                    <span class="m-sub-heading">Operações</span>
                 </div>
-                <div class="m-sub-item"><span class="m-sub-title">Item 1</span></div>
-                <div class="m-sub-item"><span class="m-sub-title">Item 2</span></div>
-                <div class="m-sub-item"><span class="m-sub-title">Item 3</span></div>
-                <div class="m-sub-item"><span class="m-sub-title">Item 4</span></div>
-                <div class="m-sub-item"><span class="m-sub-title">Item 5</span></div>
-                <div class="m-sub-item"><span class="m-sub-title">Item 6</span></div>
-                <div class="m-sub-item"><span class="m-sub-title">Item 7</span></div>
-                <div class="m-sub-item"><span class="m-sub-title">Item 8</span></div>
-                <div class="m-sub-item"><span class="m-sub-title">Item 9</span></div>
-                <div class="m-sub-item"><span class="m-sub-title">Item 10</span></div>
-                <div class="m-sub-item"><span class="m-sub-title">Item 11</span></div>
-                <div class="m-sub-item"><span class="m-sub-title">Item 12</span></div>
             </aside>
             <section id="m-section" class="m-section" data-layout="2" data-third="closed">
                 <div id="m-pane-1" class="m-pane">
@@ -880,26 +1211,6 @@
 
                     <span class="divider"></span>
                     <main class="m-list">
-                        <section class="m-group">
-                        <h4 class="m-sub-section">Hoje</h4>
-                        <div class="m-rows">
-                            <article class="m-row" role="button" tabindex="0">
-                                <span class="material-symbols-outlined m-row-icon">description</span>
-                                <div class="m-row-text"><h3 class="m-row-title">Item 1</h3><p class="m-row-desc">Descrição do primeiro item da lista.</p></div>
-                                <span class="m-row-actions"><span class="material-symbols-outlined">edit</span><span class="material-symbols-outlined">content_copy</span><span class="material-symbols-outlined">delete</span></span>
-                            </article>
-                            <article class="m-row" role="button" tabindex="0">
-                                <span class="material-symbols-outlined m-row-icon">table_chart</span>
-                                <div class="m-row-text"><h3 class="m-row-title">Item 2</h3><p class="m-row-desc">Descrição do segundo item da lista.</p></div>
-                                <span class="m-row-actions"><span class="material-symbols-outlined">edit</span><span class="material-symbols-outlined">content_copy</span><span class="material-symbols-outlined">delete</span></span>
-                            </article>
-                            <article class="m-row" role="button" tabindex="0">
-                                <span class="material-symbols-outlined m-row-icon">grid_view</span>
-                                <div class="m-row-text"><h3 class="m-row-title">Item 3</h3><p class="m-row-desc">Descrição do terceiro item da lista.</p></div>
-                                <span class="m-row-actions"><span class="material-symbols-outlined">edit</span><span class="material-symbols-outlined">content_copy</span><span class="material-symbols-outlined">delete</span></span>
-                            </article>
-                        </div>
-                        </section>
                     </main>
                 </div>
                 <div id="m-resizer" class="m-resizer" role="separator" aria-orientation="vertical" title="Arraste para redimensionar (duplo clique reseta)"></div>
@@ -926,8 +1237,8 @@
                     <main class="m-list">
                         <div class="m-empty">
                             <div class="m-empty-icon"><span class="material-symbols-outlined">tune</span></div>
-                            <h3 id="m-props-title">Propriedades</h3>
-                            <p id="m-props-text">Selecione um item na lista.</p>
+                            <h3>Propriedades</h3>
+                            <p>Selecione um item na lista.</p>
                         </div>
                     </main>
                 </div>
@@ -949,8 +1260,7 @@
                 const docTitle = document.getElementById('m-doc-title');
                 const docText = document.getElementById('m-doc-text');
                 const openProps = document.getElementById('m-open-props');
-                const propsTitle = document.getElementById('m-props-title');
-                const propsText = document.getElementById('m-props-text');
+                const propsBody = document.querySelector('#m-pane-3 > main');
                 const MIN = 120;
                 const GAP = 4;
                 const DEFAULT_P1 = 300;
@@ -1057,27 +1367,39 @@
 
                 searchInput.addEventListener('input', filterList);
 
-                // Seleção de item: mostra no Documento e nas Propriedades
+                // Dados de cada item (registro) ligados ao elemento da lista
+                const itemData = new WeakMap();
+
+                // Seleção de item de lista: abre o detalhe no 2º painel (se estiver fechado)
                 function selectItem(card) {
                     document.querySelectorAll('#m-pane-1 .m-row').forEach(function (c) {
                         c.classList.toggle('is-selected', c === card);
                     });
-                    const title = card.querySelector('h3').textContent;
-                    const text = card.querySelector('p').textContent;
-                    setDocEmpty(false);
-                    docEmpty.hidden = true;
-                    docContent.hidden = false;
-                    docTitle.textContent = title;
-                    docText.textContent = text;
-                    propsTitle.textContent = title;
-                    propsText.textContent = text;
+                    const r = itemData.get(card) || {};
+                    if (layout() === '1') applyPanels(2);
+                    showDetail(r.title || card.querySelector('h3').textContent, r.desc || card.querySelector('p').textContent, r.props, r.history);
+                }
+
+                // Botão "Ver detalhes" (galeria e kanban): só ele abre o 2º painel
+                function openDetailFrom(item) {
+                    const r = itemData.get(item) || {};
+                    document.querySelectorAll('#m-pane-1 .m-detail-item').forEach(function (g) {
+                        g.classList.toggle('is-selected', g === item);
+                    });
+                    if (layout() === '1') applyPanels(2);
+                    showDetail(r.title, r.desc, r.props, r.history);
                 }
 
                 // Delegação: os cards podem ser recriados ao abrir uma sub tela
                 const pane1Root = document.getElementById('m-pane-1');
                 pane1Root.addEventListener('click', function (e) {
                     const card = e.target.closest('.m-row[role="button"]');
-                    if (card) selectItem(card);
+                    if (card) {
+                        selectItem(card);
+                        return;
+                    }
+                    const openBtn = e.target.closest('.m-open-detail');
+                    if (openBtn) openDetailFrom(openBtn.closest('.m-detail-item'));
                 });
                 pane1Root.addEventListener('keydown', function (e) {
                     const card = e.target.closest('.m-row[role="button"]');
@@ -1095,27 +1417,34 @@
 
                 // Estado "nada aberto": limpa a seleção e volta ao texto inicial
                 function clearSelection() {
-                    document.querySelectorAll('#m-pane-1 .m-row').forEach(function (c) {
+                    document.querySelectorAll('#m-pane-1 .m-row, #m-pane-1 .m-detail-item').forEach(function (c) {
                         c.classList.remove('is-selected');
                     });
                     docContent.hidden = true;
                     docEmpty.hidden = false;
                     setDocEmpty(true);
-                    propsTitle.textContent = 'Propriedades';
-                    propsText.textContent = 'Selecione um item na lista.';
+                    renderPropsEmpty();
                 }
 
-                document.getElementById('m-close-doc').addEventListener('click', clearSelection);
+                // Itens "sob demanda" (galeria e kanban): ao fechar o detalhe, volta para 1 painel
+                let onDemand = false;
+                document.getElementById('m-close-doc').addEventListener('click', function () {
+                    clearSelection();
+                    if (onDemand) applyPanels(1);
+                });
 
-                document.getElementById('m-close-props').addEventListener('click', function () {
-                    section.dataset.third = 'closed';
+                // "Abrir propriedades" abre o 3º painel em qualquer modo; ao fechar, volta ao modo anterior
+                let layoutBeforeProps = '2';
+                openProps.addEventListener('click', function () {
+                    layoutBeforeProps = layout();
+                    section.dataset.layout = '3';
+                    section.dataset.third = 'open';
                     reclamp();
                 });
 
-                // Botão do Documento abre o terceiro painel (modo 3)
-                openProps.addEventListener('click', function () {
-                    if (layout() !== '3') return;
-                    section.dataset.third = 'open';
+                document.getElementById('m-close-props').addEventListener('click', function () {
+                    section.dataset.third = 'closed';
+                    section.dataset.layout = layoutBeforeProps;
                     reclamp();
                 });
 
@@ -1130,6 +1459,18 @@
                         { key: 'Ctrl+N', label: 'Novo card' },
                         { key: 'Ctrl+O', label: 'Ordenar' },
                         { key: 'Ctrl+A', label: 'Selecionar tudo' }
+                    ],
+                    form: [
+                        { key: 'Ctrl+S', label: 'Salvar' },
+                        { key: 'Ctrl+Z', label: 'Desfazer' }
+                    ],
+                    kanban: [
+                        { key: 'Ctrl+N', label: 'Nova tarefa' },
+                        { key: 'Ctrl+M', label: 'Mover' }
+                    ],
+                    gallery: [
+                        { key: 'Ctrl+N', label: 'Novo item' },
+                        { key: 'Ctrl+G', label: 'Grade' }
                     ],
                     calendar: [
                         { key: 'Ctrl+T', label: 'Hoje' },
@@ -1159,51 +1500,129 @@
                 const mainEl = document.getElementById('m-main');
                 const subHeading = subMenu.querySelector('.m-sub-heading');
                 const menuToggles = document.querySelectorAll('#m-nav [data-menu]');
+                // Sistema fictício "Operações": cada item do menu traz o seu tipo de tela (view)
+                // e o próprio conteúdo. panels = quantos painéis abrem ao escolher o item.
+                // Sistema fictício: cada item traz o seu tipo de tela (view), o seu conteúdo e
+                // o que aparece no 3º painel (props = campos, history = histórico).
+                // onDemand: o 2º painel só abre pelo botão "Ver detalhes" (e fecha de volta para 1).
                 const MENUS = {
-                    mult: {
-                        title: 'Mult',
-                        // Lista de cards no primeiro painel e detalhes no segundo
+                    operacoes: {
+                        title: 'Operações',
                         items: [
-                            { group: 'Projetos', label: 'Item 1', panels: 2, view: 'cards' },
-                            { group: 'Projetos', label: 'Item 2', panels: 2, view: 'cards' },
-                            { group: 'Projetos', label: 'Item 3', panels: 2, view: 'cards' },
-                            { group: 'Projetos', label: 'Item 4', panels: 2, view: 'cards' },
-                            { group: 'Projetos', label: 'Item 5', panels: 2, view: 'cards' },
-                            { group: 'Projetos', label: 'Item 6', panels: 2, view: 'cards' },
-                            { group: 'Arquivo', label: 'Item 7', panels: 2, view: 'cards' },
-                            { group: 'Arquivo', label: 'Item 8', panels: 2, view: 'cards' },
-                            { group: 'Arquivo', label: 'Item 9', panels: 2, view: 'cards' },
-                            { group: 'Arquivo', label: 'Item 10', panels: 2, view: 'cards' },
-                            { group: 'Arquivo', label: 'Item 11', panels: 2, view: 'cards' },
-                            { group: 'Arquivo', label: 'Item 12', panels: 2, view: 'cards' }
+                            // Lista em grupos: clique abre o detalhe no 2º painel; "Abrir propriedades" abre o 3º
+                            { group: 'Atendimento', label: 'Chamados', panels: 2, view: 'cards', records: [
+                                { group: 'Em aberto', icon: 'support_agent', title: 'CH-1042 · Falha no acesso', desc: 'Padaria Sol · prioridade alta',
+                                    props: [['Status', 'Em andamento'], ['Prioridade', 'Alta'], ['Responsável', 'Ana Lima'], ['Cliente', 'Padaria Sol'], ['Prazo (SLA)', '4 h restantes']],
+                                    history: [['Hoje, 09:12', 'Chamado atribuído a Ana Lima'], ['Ontem, 17:40', 'Cliente confirmou o acesso remoto'], ['27/11, 10:05', 'Chamado aberto pelo portal']] },
+                                { group: 'Em aberto', icon: 'support_agent', title: 'CH-1047 · Troca de equipamento', desc: 'Mercado Norte · agendado',
+                                    props: [['Status', 'Agendado'], ['Prioridade', 'Média'], ['Responsável', 'Bruno Alves'], ['Cliente', 'Mercado Norte'], ['Visita', 'Sexta, 11/12, 10:00']],
+                                    history: [['Ontem, 15:20', 'Equipamento reservado no estoque'], ['Ontem, 09:00', 'Troca solicitada pelo cliente']] },
+                                { group: 'Resolvidos', icon: 'task_alt', title: 'CH-1031 · Atualização de firmware', desc: 'Concluído em 03/12 · Ana Lima',
+                                    props: [['Status', 'Concluído'], ['Prioridade', 'Baixa'], ['Responsável', 'Ana Lima'], ['Cliente', 'Oficina Central'], ['Concluído em', '03/12']],
+                                    history: [['03/12, 16:30', 'Firmware atualizado com sucesso'], ['03/12, 14:10', 'Atualização iniciada']] },
+                                { group: 'Resolvidos', icon: 'task_alt', title: 'CH-1028 · Dúvida de faturamento', desc: 'Concluído em 27/11 · Bruno Alves',
+                                    props: [['Status', 'Concluído'], ['Prioridade', 'Média'], ['Responsável', 'Bruno Alves'], ['Cliente', 'Farmácia Vida'], ['Concluído em', '27/11']],
+                                    history: [['27/11, 11:45', 'Fatura reemitida ao cliente']] }
+                            ] },
+                            // Tabela: um painel só, sem detalhes
+                            { group: 'Atendimento', label: 'Clientes', panels: 1, view: 'table', columns: ['Cliente', 'Cidade', 'Status'], rows: [
+                                ['Padaria Sol', 'Curitiba', 'Ativo'],
+                                ['Mercado Norte', 'Londrina', 'Ativo'],
+                                ['Oficina Central', 'Maringá', 'Pendente'],
+                                ['Farmácia Vida', 'Ponta Grossa', 'Inativo']
+                            ] },
+                            // Kanban: 1 painel; o detalhe abre só pelo botão "Ver detalhes" de cada card
+                            { group: 'Tarefas', label: 'Quadro de tarefas', panels: 1, onDemand: true, view: 'kanban', columns: [
+                                { name: 'A fazer', cards: [
+                                    { title: 'Revisar proposta', desc: 'Mercado Norte · vence sexta', props: [['Responsável', 'Ana Lima'], ['Prazo', 'Sexta, 11/12'], ['Cliente', 'Mercado Norte'], ['Prioridade', 'Alta']] },
+                                    { title: 'Cadastrar fornecedor', desc: 'Compras · urgente', props: [['Responsável', 'Compras'], ['Prazo', '15/12'], ['Prioridade', 'Urgente']] }
+                                ] },
+                                { name: 'Em andamento', cards: [
+                                    { title: 'Instalação no depósito', desc: 'Equipe 2 · 60%', props: [['Responsável', 'Equipe 2'], ['Progresso', '60%'], ['Prazo', '20/12']] },
+                                    { title: 'Treinamento da equipe', desc: 'RH · agendado', props: [['Responsável', 'RH'], ['Data', '18/12, 14:00'], ['Participantes', '8']] }
+                                ] },
+                                { name: 'Concluído', cards: [
+                                    { title: 'Inventário de março', desc: 'Estoque · finalizado', props: [['Responsável', 'Estoque'], ['Concluído em', '31/03/2026'], ['Itens contados', '1.204']] }
+                                ] }
+                            ] },
+                            // Explorador: pastas como grupos; arquivos abrem o detalhe no 2º painel
+                            { group: 'Tarefas', label: 'Arquivos da equipe', panels: 2, view: 'explorer', path: 'Arquivos da equipe', records: [
+                                { group: 'Contratos', icon: 'description', title: 'Contrato Padaria Sol.pdf', desc: 'PDF · 2,1 MB · Ana Lima',
+                                    props: [['Tipo', 'PDF'], ['Tamanho', '2,1 MB'], ['Criado por', 'Ana Lima'], ['Modificado', '02/12/2026']] },
+                                { group: 'Contratos', icon: 'description', title: 'Aditivo Mercado Norte.pdf', desc: 'PDF · 480 KB · Bruno Alves',
+                                    props: [['Tipo', 'PDF'], ['Tamanho', '480 KB'], ['Criado por', 'Bruno Alves'], ['Modificado', '05/12/2026']] },
+                                { group: 'Notas fiscais', icon: 'receipt_long', title: 'NF-e 000812.xml', desc: 'XML · 36 KB · Sistema',
+                                    props: [['Tipo', 'XML'], ['Tamanho', '36 KB'], ['Origem', 'Sistema'], ['Emissão', '01/12/2026']] },
+                                { group: 'Notas fiscais', icon: 'receipt_long', title: 'NF-e 000813.xml', desc: 'XML · 35 KB · Sistema',
+                                    props: [['Tipo', 'XML'], ['Tamanho', '35 KB'], ['Origem', 'Sistema'], ['Emissão', '02/12/2026']] }
+                            ] },
+                            // Agenda: cada evento abre o detalhe no 2º painel
+                            { group: 'Agenda', label: 'Visitas técnicas', panels: 2, view: 'calendar', month: [2026, 12], place: 'Clientes da região Norte', events: ['Visita · Padaria Sol', 'Reunião com fornecedor'] },
+                            { group: 'Agenda', label: 'Entregas', panels: 2, view: 'calendar', month: [2027, 1], place: 'Centro de distribuição', events: ['Entrega · Mercado Norte', 'Conferência de estoque'] },
+                            { group: 'Agenda', label: 'Manutenções', panels: 2, view: 'calendar', month: [2027, 2], place: 'Campo', events: ['Manutenção preventiva', 'Troca de bateria'] },
+                            // Galeria: 1 painel; o 2º abre só em "Ver detalhes"
+                            { group: 'Catálogo', label: 'Catálogo de produtos', panels: 1, onDemand: true, view: 'gallery', records: [
+                                { title: 'Kit sensor A1', desc: 'Estoque: 42 · R$ 189,90', props: [['Categoria', 'Sensores'], ['Estoque', '42 un.'], ['Preço', 'R$ 189,90'], ['Fornecedor', 'Solar Brasil']] },
+                                { title: 'Painel solar 400 W', desc: 'Estoque: 8 · R$ 1.240,00', props: [['Categoria', 'Geração'], ['Estoque', '8 un.'], ['Preço', 'R$ 1.240,00'], ['Fornecedor', 'Solar Brasil']] },
+                                { title: 'Controlador PWM 20 A', desc: 'Estoque: 15 · R$ 265,00', props: [['Categoria', 'Controle'], ['Estoque', '15 un.'], ['Preço', 'R$ 265,00'], ['Fornecedor', 'Eletro Sul']] },
+                                { title: 'Bateria LiFePO4 100 Ah', desc: 'Estoque: 4 · R$ 2.030,00', props: [['Categoria', 'Armazenamento'], ['Estoque', '4 un.'], ['Preço', 'R$ 2.030,00'], ['Fornecedor', 'Eletro Sul']] },
+                                { title: 'Cabo solar 6 mm', desc: 'Estoque: 120 m · R$ 9,80/m', props: [['Categoria', 'Cabos'], ['Estoque', '120 m'], ['Preço', 'R$ 9,80/m'], ['Fornecedor', 'Solar Brasil']] },
+                                { title: 'Suporte para telhado', desc: 'Estoque: 27 · R$ 84,50', props: [['Categoria', 'Fixação'], ['Estoque', '27 un.'], ['Preço', 'R$ 84,50'], ['Fornecedor', 'Metal Forte']] }
+                            ] },
+                            // Formulário: um painel só, com valores de exemplo
+                            { group: 'Cadastros', label: 'Novo cliente', panels: 1, view: 'form', fields: [
+                                ['Razão social', 'Padaria Sol Ltda'],
+                                ['CNPJ', '00.000.000/0001-00'],
+                                ['Responsável', 'Ana Lima'],
+                                ['E-mail', 'contato@exemplo.com'],
+                                ['Segmento', 'Alimentação']
+                            ] }
                         ]
                     },
-                    // Calendário do mês no primeiro painel e detalhes no segundo
-                    mult2: {
-                        title: 'Mult 2',
+                    relatorios: {
+                        title: 'Relatórios',
                         items: [
-                            { group: '2026', label: 'Dezembro 2026', panels: 2, view: 'calendar', month: [2026, 12] },
-                            { group: '2027', label: 'Janeiro 2027', panels: 2, view: 'calendar', month: [2027, 1] },
-                            { group: '2027', label: 'Fevereiro 2027', panels: 2, view: 'calendar', month: [2027, 2] },
-                            { group: '2027', label: 'Março 2027', panels: 2, view: 'calendar', month: [2027, 3] },
-                            { group: '2027', label: 'Abril 2027', panels: 2, view: 'calendar', month: [2027, 4] },
-                            { group: '2027', label: 'Maio 2027', panels: 2, view: 'calendar', month: [2027, 5] }
+                            // KPIs em blocos
+                            { group: 'Indicadores', label: 'Painel de KPIs', panels: 1, view: 'tiles', records: [
+                                { title: 'Receita do mês', desc: 'R$ 184.200' },
+                                { title: 'Chamados abertos', desc: '37' },
+                                { title: 'Tempo médio de resposta', desc: '2h 14min' },
+                                { title: 'Satisfação', desc: '4,7 / 5' }
+                            ] },
+                            // Documento de texto
+                            { group: 'Documentos', label: 'Relatório mensal', panels: 1, view: 'text', title: 'Relatório de novembro', body: [
+                                { heading: 'Resumo', text: 'Novembro fechou com 37 chamados atendidos e receita 8% acima de outubro.' },
+                                { heading: 'Destaques', text: 'A linha de baterias LiFePO4 teve a maior saída do trimestre.' },
+                                { heading: 'Próximos passos', text: 'Revisar os contratos com vencimento em janeiro e ampliar a equipe de instalação.' }
+                            ] },
+                            // Tabela de desempenho: um painel, sem detalhes
+                            { group: 'Equipes', label: 'Desempenho por equipe', panels: 1, view: 'table', columns: ['Equipe', 'Chamados', 'Tempo médio', 'Satisfação'], rows: [
+                                ['Equipe 1', '12', '1h 40min', '4,8'],
+                                ['Equipe 2', '15', '2h 05min', '4,6'],
+                                ['Equipe 3', '10', '2h 50min', '4,4']
+                            ] }
                         ]
                     }
                 };
-                // Ícone de cada tipo de sub tela (mesmo estilo dos ícones da nav)
-                const KIND_ICON = {
+                // Ícone de cada tipo de tela (mesmo estilo dos ícones da nav)
+                const VIEW_ICON = {
                     cards: 'view_agenda',
-                    form: 'edit_note',
                     table: 'table_chart',
+                    gallery: 'grid_view',
+                    calendar: 'calendar_month',
+                    kanban: 'view_kanban',
+                    explorer: 'folder_open',
+                    form: 'edit_note',
                     text: 'article',
-                    tiles: 'grid_view'
+                    tiles: 'dashboard'
                 };
                 // Só um item da nav fica ativo por vez: um menu ou um dos modos de painel
                 let currentLayout = '2';
                 let currentMenu = null;
                 // Menu escolhido por um item do submenu: o indicador continua nele após fechar
                 let pinnedBtn = null;
+                // Subitem marcado de cada menu: continua marcado ao passar o mouse em outro menu
+                const selectedSub = {};
                 let closeTimer = null;
 
                 function setNavActive(btn) {
@@ -1215,6 +1634,16 @@
                 function closeSub() {
                     mainEl.dataset.sub = 'closed';
                     document.body.dataset.sub = 'closed';
+                }
+
+                // Item sem submenu ativo (Início ou modo de painel): nenhum subitem fica marcado
+                function clearSubSelection() {
+                    subMenu.querySelectorAll('.m-sub-item.is-selected').forEach(function (i) {
+                        i.classList.remove('is-selected');
+                    });
+                    Object.keys(selectedSub).forEach(function (k) {
+                        delete selectedSub[k];
+                    });
                 }
 
                 // Cada item do submenu define quantos painéis aparecem (1, 2 ou 3).
@@ -1232,7 +1661,7 @@
                         n.remove();
                     });
                     let lastGroup = null;
-                    cfg.items.forEach(function (item) {
+                    cfg.items.forEach(function (item, index) {
                         if (item.group && item.group !== lastGroup) {
                             const title = document.createElement('div');
                             title.className = 'm-sub-section';
@@ -1245,12 +1674,14 @@
                         row.className = 'm-sub-item';
                         row.dataset.panels = String(item.panels);
                         row.dataset.view = item.view;
-                        if (item.month) row.dataset.month = item.month.join('-');
+                        row.dataset.label = item.label;
+                        if (selectedSub[id] === item.label) row.classList.add('is-selected');
+                        row.dataset.index = String(index);
                         const pill = document.createElement('span');
                         pill.className = 'm-nav-pill';
                         const icon = document.createElement('span');
                         icon.className = 'material-symbols-outlined';
-                        icon.textContent = item.view === 'calendar' ? 'calendar_month' : 'view_agenda';
+                        icon.textContent = VIEW_ICON[item.view] || 'view_agenda';
                         pill.appendChild(icon);
                         const label = document.createElement('span');
                         label.className = 'm-nav-label';
@@ -1350,95 +1781,281 @@
                 }
 
                 // Conteúdo da sub tela conforme o tipo do item
-                function buildKind(kind, name) {
+                // Linha selecionável (abre o detalhe no segundo painel)
+                function makeRow(r) {
+                    const row = el('article', 'm-row');
+                    row.setAttribute('role', 'button');
+                    row.tabIndex = 0;
+                    row.appendChild(el('span', 'material-symbols-outlined m-row-icon', r.icon || 'description'));
+                    const text = el('div', 'm-row-text');
+                    text.appendChild(el('h3', 'm-row-title', r.title));
+                    text.appendChild(el('p', 'm-row-desc', r.desc));
+                    row.appendChild(text);
+                    const actions = el('span', 'm-row-actions');
+                    ['edit', 'content_copy', 'delete'].forEach(function (a) {
+                        actions.appendChild(el('span', 'material-symbols-outlined', a));
+                    });
+                    row.appendChild(actions);
+                    itemData.set(row, r);
+                    return row;
+                }
+
+                // Agrupa os registros pelo campo group, na ordem em que aparecem
+                function groupedRows(records) {
+                    const order = [];
+                    const byGroup = {};
+                    records.forEach(function (r) {
+                        const g = r.group || 'Itens';
+                        if (!byGroup[g]) {
+                            byGroup[g] = [];
+                            order.push(g);
+                        }
+                        byGroup[g].push(r);
+                    });
                     const frag = document.createDocumentFragment();
-                    if (kind === 'form') {
-                        ['Nome', 'Descrição', 'Responsável'].forEach(function (label) {
-                            const field = el('label', 'm-field');
-                            field.appendChild(el('span', '', label));
-                            field.appendChild(el('input', '')).placeholder = label + ' de ' + name;
-                            frag.appendChild(field);
-                        });
-                    } else if (kind === 'table') {
-                        const table = el('table', 'm-table');
-                        const head = el('tr');
-                        ['Registro', 'Status', 'Data'].forEach(function (t) { head.appendChild(el('th', '', t)); });
-                        table.appendChild(head);
-                        const rows = [
-                            ['Cadastro inicial', 'Ativo', '02/12/2026'],
-                            ['Revisão de dados', 'Pendente', '05/12/2026'],
-                            ['Envio ao cliente', 'Concluído', '09/12/2026']
-                        ];
-                        rows.forEach(function (cols) {
-                            const row = el('tr');
-                            row.appendChild(el('td', '', cols[0] + ' · ' + name));
-                            row.appendChild(el('td', '', cols[1]));
-                            row.appendChild(el('td', '', cols[2]));
-                            table.appendChild(row);
-                        });
-                        frag.appendChild(table);
-                    } else if (kind === 'text') {
-                        const card = el('article', 'm-card');
-                        card.appendChild(el('h3', '', name));
-                        card.appendChild(el('p', '', 'Texto de exemplo para ' + name + '.'));
-                        frag.appendChild(card);
-                    } else if (kind === 'tiles') {
-                        const grid = el('div', 'm-tiles');
-                        ['Capa', 'Resumo', 'Anexos', 'Notas'].forEach(function (t) {
-                            const tile = el('div', 'm-tile');
-                            tile.appendChild(el('h3', '', t));
-                            tile.appendChild(el('p', '', name));
-                            grid.appendChild(tile);
-                        });
-                        frag.appendChild(grid);
-                    } else {
-                        [
-                            ['Ativos', [['description', 'Registro principal'], ['table_chart', 'Registro secundário']]],
-                            ['Arquivados', [['folder', 'Registro arquivado'], ['folder', 'Registro antigo']]]
-                        ].forEach(function (group) {
+                    order.forEach(function (g) {
                         const wrap = el('section', 'm-group');
-                        wrap.appendChild(el('h4', 'm-sub-section', group[0]));
+                        wrap.appendChild(el('h4', 'm-sub-section', g));
                         const rows = el('div', 'm-rows');
-                        group[1].forEach(function (item) {
-                            const row = el('article', 'm-row');
-                            row.setAttribute('role', 'button');
-                            row.tabIndex = 0;
-                            const icon = el('span', 'material-symbols-outlined m-row-icon', item[0]);
-                            const text = el('div', 'm-row-text');
-                            text.appendChild(el('h3', 'm-row-title', item[1]));
-                            text.appendChild(el('p', 'm-row-desc', name));
-                            const actions = el('span', 'm-row-actions');
-                            ['edit', 'content_copy', 'delete'].forEach(function (a) {
-                                actions.appendChild(el('span', 'material-symbols-outlined', a));
-                            });
-                            row.appendChild(icon);
-                            row.appendChild(text);
-                            row.appendChild(actions);
-                            rows.appendChild(row);
-                        });
+                        byGroup[g].forEach(function (r) { rows.appendChild(makeRow(r)); });
                         wrap.appendChild(rows);
                         frag.appendChild(wrap);
-                        });
-                    }
+                    });
                     return frag;
                 }
 
-                // Detalhes no segundo painel (Documento) e nas Propriedades
-                function showDetail(title, text) {
+                function buildCards(cfg) {
+                    return groupedRows(cfg.records);
+                }
+
+                // Explorador: caminho no topo e pastas como grupos
+                function buildExplorer(cfg) {
+                    const frag = document.createDocumentFragment();
+                    frag.appendChild(el('div', 'm-crumb', 'Raiz › ' + cfg.path));
+                    frag.appendChild(groupedRows(cfg.records));
+                    return frag;
+                }
+
+                // Tabela: um painel, sem detalhes
+                function buildTable(cfg) {
+                    const table = el('table', 'm-table');
+                    const head = el('tr');
+                    cfg.columns.forEach(function (c) { head.appendChild(el('th', '', c)); });
+                    table.appendChild(head);
+                    cfg.rows.forEach(function (cols) {
+                        const row = el('tr');
+                        cols.forEach(function (v) { row.appendChild(el('td', '', v)); });
+                        table.appendChild(row);
+                    });
+                    return table;
+                }
+
+                // Formulário preenchido com dados de exemplo
+                function buildForm(cfg) {
+                    const frag = document.createDocumentFragment();
+                    cfg.fields.forEach(function (f) {
+                        const field = el('label', 'm-field');
+                        field.appendChild(el('span', '', f[0]));
+                        const input = el('input', '');
+                        input.value = f[1];
+                        field.appendChild(input);
+                        frag.appendChild(field);
+                    });
+                    const save = el('button', 'm-action', 'Salvar cadastro');
+                    save.type = 'button';
+                    frag.appendChild(save);
+                    return frag;
+                }
+
+                // Documento de texto com seções
+                function buildText(cfg) {
+                    const doc = el('article', 'm-doc');
+                    doc.appendChild(el('h3', 'm-doc-heading', cfg.title));
+                    cfg.body.forEach(function (sec) {
+                        doc.appendChild(el('h4', 'm-doc-sub', sec.heading));
+                        doc.appendChild(el('p', 'm-doc-text', sec.text));
+                    });
+                    return doc;
+                }
+
+                // KPIs em blocos
+                function buildTiles(cfg) {
+                    const grid = el('div', 'm-kpis');
+                    cfg.records.forEach(function (r) {
+                        const tile = el('div', 'm-kpi');
+                        tile.appendChild(el('h3', 'm-kpi-label', r.title));
+                        tile.appendChild(el('p', 'm-kpi-value', r.desc));
+                        grid.appendChild(tile);
+                    });
+                    return grid;
+                }
+
+                // Dashboard do Início: KPIs, barras de chamados na semana, distribuições e agenda (só leitura)
+                function buildDashboard(cfg) {
+                    const root = el('div', 'm-dash');
+
+                    const kpis = el('div', 'm-kpis m-dash-kpis');
+                    cfg.kpis.forEach(function (k) {
+                        const tile = el('div', 'm-kpi');
+                        tile.appendChild(el('h3', 'm-kpi-label', k.label));
+                        tile.appendChild(el('p', 'm-kpi-value', k.value));
+                        tile.appendChild(el('p', 'm-kpi-delta', k.delta));
+                        kpis.appendChild(tile);
+                    });
+                    root.appendChild(kpis);
+
+                    const grid = el('div', 'm-dash-grid');
+
+                    // Barras verticais: chamados abertos por dia
+                    const week = el('section', 'm-dash-card m-dash-wide');
+                    week.appendChild(el('h4', 'm-dash-title', 'Chamados abertos na semana'));
+                    const bars = el('div', 'm-dash-bars');
+                    const maxDay = Math.max.apply(null, cfg.week.map(function (d) { return d.value; }));
+                    cfg.week.forEach(function (d) {
+                        const bar = el('div', 'm-dash-bar');
+                        bar.appendChild(el('span', 'm-dash-bar-value', String(d.value)));
+                        const fill = el('div', 'm-dash-bar-fill');
+                        fill.style.height = Math.round(d.value / maxDay * 100) + 'px';
+                        bar.appendChild(fill);
+                        bar.appendChild(el('span', 'm-dash-bar-label', d.day));
+                        bars.appendChild(bar);
+                    });
+                    week.appendChild(bars);
+                    grid.appendChild(week);
+
+                    // Barras horizontais: distribuição de status e SLA por equipe
+                    function hbarCard(title, rows, max, suffix) {
+                        const card = el('section', 'm-dash-card');
+                        card.appendChild(el('h4', 'm-dash-title', title));
+                        rows.forEach(function (r) {
+                            const row = el('div', 'm-dash-hbar');
+                            row.appendChild(el('span', 'm-dash-hbar-label', r.label));
+                            const track = el('div', 'm-dash-hbar-track');
+                            const fill = el('div', 'm-dash-hbar-fill');
+                            fill.style.width = Math.round(r.value / max * 100) + '%';
+                            track.appendChild(fill);
+                            row.appendChild(track);
+                            row.appendChild(el('span', 'm-dash-hbar-value', r.value + suffix));
+                            card.appendChild(row);
+                        });
+                        return card;
+                    }
+                    const maxStatus = Math.max.apply(null, cfg.status.map(function (s) { return s.value; }));
+                    grid.appendChild(hbarCard('Abertos por status', cfg.status, maxStatus, ''));
+                    grid.appendChild(hbarCard('SLA por equipe', cfg.sla, 100, '%'));
+
+                    // Agenda do dia (somente leitura)
+                    const agenda = el('section', 'm-dash-card');
+                    agenda.appendChild(el('h4', 'm-dash-title', 'Agenda de hoje'));
+                    cfg.agenda.forEach(function (a) {
+                        const item = el('div', 'm-dash-agenda-item');
+                        item.appendChild(el('span', 'm-dash-agenda-time', a.time));
+                        item.appendChild(el('span', 'm-dash-agenda-text', a.text));
+                        agenda.appendChild(item);
+                    });
+                    grid.appendChild(agenda);
+
+                    root.appendChild(grid);
+                    root.appendChild(el('p', 'm-dash-note', 'Dados de exemplo · atualizado às 09:30'));
+                    return root;
+                }
+
+                // Kanban: colunas com cards; cada card abre o detalhe no segundo painel
+                function buildKanban(cfg) {
+                    const board = el('div', 'm-kanban');
+                    cfg.columns.forEach(function (col) {
+                        const column = el('section', 'm-kanban-col');
+                        column.appendChild(el('h4', 'm-kanban-head', col.name + ' · ' + col.cards.length));
+                        const cards = el('div', 'm-kanban-list');
+                        col.cards.forEach(function (k) {
+                            // Card sem seleção direta: só o botão "Ver detalhes" abre o 2º painel
+                            const card = el('article', 'm-kanban-card m-detail-item');
+                            itemData.set(card, k);
+                            card.appendChild(el('h3', 'm-kanban-title', k.title));
+                            card.appendChild(el('p', 'm-row-desc', k.desc));
+                            const btn = el('button', 'm-action m-open-detail', 'Ver detalhes');
+                            btn.type = 'button';
+                            card.appendChild(btn);
+                            cards.appendChild(card);
+                        });
+                        column.appendChild(cards);
+                        board.appendChild(column);
+                    });
+                    return board;
+                }
+
+                // Galeria: grade de itens; "Ver detalhes" abre o 2º painel sob demanda
+                function buildGallery(cfg) {
+                    const frag = document.createDocumentFragment();
+                    const grid = el('div', 'm-gallery');
+                    cfg.records.forEach(function (r) {
+                        const item = el('article', 'm-gallery-item m-detail-item');
+                        itemData.set(item, r);
+                        const media = el('div', 'm-gallery-media');
+                        media.appendChild(el('span', 'material-symbols-outlined m-gallery-icon', 'image'));
+                        item.appendChild(media);
+                        const body = el('div', 'm-gallery-body');
+                        body.appendChild(el('h3', 'm-gallery-title', r.title));
+                        body.appendChild(el('p', 'm-gallery-desc', r.desc));
+                        const btn = el('button', 'm-action m-open-detail', 'Ver detalhes');
+                        btn.type = 'button';
+                        body.appendChild(btn);
+                        item.appendChild(body);
+                        grid.appendChild(item);
+                    });
+                    frag.appendChild(grid);
+                    return frag;
+                }
+
+                // Terceiro painel: campos do item e, se houver, o histórico em linha do tempo
+                function renderProps(title, props, history) {
+                    propsBody.textContent = '';
+                    propsBody.appendChild(el('h3', 'm-props-heading', title));
+                    const list = el('dl', 'm-props');
+                    props.forEach(function (p) {
+                        list.appendChild(el('dt', '', p[0]));
+                        list.appendChild(el('dd', '', p[1]));
+                    });
+                    propsBody.appendChild(list);
+                    if (history && history.length) {
+                        propsBody.appendChild(el('h4', 'm-doc-sub', 'Histórico'));
+                        const timeline = el('ol', 'm-timeline');
+                        history.forEach(function (h) {
+                            const li = el('li', 'm-timeline-item');
+                            li.appendChild(el('span', 'm-timeline-when', h[0]));
+                            li.appendChild(el('span', 'm-timeline-what', h[1]));
+                            timeline.appendChild(li);
+                        });
+                        propsBody.appendChild(timeline);
+                    }
+                }
+
+                function renderPropsEmpty() {
+                    propsBody.textContent = '';
+                    const empty = el('div', 'm-empty');
+                    const icon = el('div', 'm-empty-icon');
+                    icon.appendChild(el('span', 'material-symbols-outlined', 'tune'));
+                    empty.appendChild(icon);
+                    empty.appendChild(el('h3', '', 'Propriedades'));
+                    empty.appendChild(el('p', '', 'Selecione um item na lista.'));
+                    propsBody.appendChild(empty);
+                }
+
+                // Detalhes no segundo painel (Documento); as propriedades vão para o terceiro
+                function showDetail(title, text, props, history) {
                     setDocEmpty(false);
                     docEmpty.hidden = true;
                     docContent.hidden = false;
                     docTitle.textContent = title;
                     docText.textContent = text;
-                    propsTitle.textContent = title;
-                    propsText.textContent = text;
+                    renderProps(title, props || [['Resumo', text]], history);
                 }
 
                 const MONTHS = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
                     'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
 
                 // Calendário do mês: cada evento abre seus detalhes no segundo painel
-                function buildCalendar(year, monthIndex) {
+                function buildCalendar(year, monthIndex, titles, place) {
                     const wrap = el('div', 'm-cal');
                     wrap.appendChild(el('h3', 'm-cal-title', MONTHS[monthIndex] + ' ' + year));
                     const grid = el('div', 'm-cal-grid');
@@ -1458,8 +2075,8 @@
                         const cell = el('div', 'm-cal-day');
                         cell.appendChild(el('span', 'm-cal-num', String(d)));
                         const events = [];
-                        if (d % 4 === 1) events.push({ title: 'Reunião de equipe', time: '09:00' });
-                        if (d % 6 === 0) events.push({ title: 'Entrega', time: '14:00' });
+                        if (d % 4 === 1) events.push({ title: titles[0], time: '09:00' });
+                        if (d % 6 === 0) events.push({ title: titles[1], time: '14:00' });
                         events.forEach(function (ev) {
                             const chip = el('button', 'm-cal-event', ev.title);
                             chip.type = 'button';
@@ -1468,7 +2085,7 @@
                                     c.classList.toggle('is-selected', c === chip);
                                 });
                                 const date = d + ' de ' + MONTHS[monthIndex] + ' de ' + year;
-                                showDetail(ev.title, date + ', às ' + ev.time + '. Detalhes do evento.');
+                                showDetail(ev.title, date + ', às ' + ev.time + '. Detalhes do evento.', [['Data', date], ['Horário', ev.time], ['Local', place || 'A definir'], ['Responsável', 'Equipe 2']]);
                             });
                             cell.appendChild(chip);
                         });
@@ -1485,17 +2102,27 @@
                     return wrap;
                 }
 
-                function openSubScreen(name, view, month) {
+                // Abre a tela do item escolhido no primeiro painel
+                function openSubScreen(cfg) {
                     const lista = document.querySelector('#m-pane-1 > main');
-                    document.querySelector('#m-pane-1 .m-title').textContent = name;
+                    document.querySelector('#m-pane-1 .m-title').textContent = cfg.label;
                     lista.textContent = '';
-                    renderShortcuts(view === 'calendar' ? 'calendar' : 'cards');
-                    if (view === 'calendar' && month) {
-                        const parts = month.split('-').map(Number);
-                        lista.appendChild(buildCalendar(parts[0], parts[1] - 1));
-                    } else {
-                        lista.appendChild(buildKind('cards', name));
-                    }
+                    onDemand = !!cfg.onDemand;
+                    const shortcutKey = { calendar: 'calendar', gallery: 'gallery', form: 'form', kanban: 'kanban' }[cfg.view] || 'cards';
+                    renderShortcuts(cfg.shortcut || shortcutKey);
+                    const builders = {
+                        calendar: function () { return buildCalendar(cfg.month[0], cfg.month[1] - 1, cfg.events, cfg.place); },
+                        gallery: function () { return buildGallery(cfg); },
+                        table: function () { return buildTable(cfg); },
+                        form: function () { return buildForm(cfg); },
+                        text: function () { return buildText(cfg); },
+                        tiles: function () { return buildTiles(cfg); },
+                        dashboard: function () { return buildDashboard(cfg); },
+                        kanban: function () { return buildKanban(cfg); },
+                        explorer: function () { return buildExplorer(cfg); }
+                    };
+                    const build = builders[cfg.view] || function () { return buildCards(cfg); };
+                    lista.appendChild(build());
                     clearSelection();
                 }
 
@@ -1505,10 +2132,11 @@
                     subMenu.querySelectorAll('.m-sub-item').forEach(function (i) {
                         i.classList.toggle('is-selected', i === item);
                     });
+                    selectedSub[currentMenu] = item.dataset.label;
                     pinnedBtn = document.querySelector('#m-nav [data-menu="' + currentMenu + '"]');
                     setNavActive(pinnedBtn);
                     applyPanels(Number(item.dataset.panels));
-                    openSubScreen(item.textContent.trim(), item.dataset.view, item.dataset.month);
+                    openSubScreen(MENUS[currentMenu].items[Number(item.dataset.index)]);
                 });
 
                 // Alterna a nav entre expandida (ícone + rótulo ao lado) e compacta (rótulo abaixo)
@@ -1531,10 +2159,55 @@
                         currentLayout = btn.dataset.layout;
                         pinnedBtn = null;
                         closeSub();
+                        clearSubSelection();
                         setNavActive(btn);
                         reclamp();
                     });
                 });
+
+                // Início: painel de indicadores do dia (sem lista; nada aqui abre o 2º painel)
+                const HOME = {
+                    label: 'Início', view: 'dashboard', panels: 1, shortcut: 'default',
+                    kpis: [
+                        { label: 'Chamados abertos', value: '37', delta: '+6 desde segunda' },
+                        { label: 'Dentro do SLA', value: '91%', delta: '1 pt acima da meta' },
+                        { label: 'Visitas hoje', value: '5', delta: '2 concluídas' },
+                        { label: 'Entregas na semana', value: '12', delta: '1 atrasada' }
+                    ],
+                    week: [
+                        { day: 'Seg', value: 9 }, { day: 'Ter', value: 7 }, { day: 'Qua', value: 11 },
+                        { day: 'Qui', value: 6 }, { day: 'Sex', value: 4 }
+                    ],
+                    status: [
+                        { label: 'Novos', value: 9 }, { label: 'Em andamento', value: 19 }, { label: 'Aguardando cliente', value: 9 }
+                    ],
+                    sla: [
+                        { label: 'Equipe 1', value: 94 }, { label: 'Equipe 2', value: 88 }, { label: 'Equipe 3', value: 91 }
+                    ],
+                    agenda: [
+                        { time: '09:00', text: 'Reunião de equipe' },
+                        { time: '14:00', text: 'Visita técnica · Mercado Norte' },
+                        { time: '16:30', text: 'Retorno ao cliente · CH-1042' }
+                    ]
+                };
+                const homeBtn = document.getElementById('m-home');
+                homeBtn.addEventListener('click', function () {
+                    clearTimeout(closeTimer);
+                    safe = null;
+                    closeSub();
+                    clearSubSelection();
+                    currentMenu = null;
+                    pinnedBtn = homeBtn;
+                    setNavActive(homeBtn);
+                    applyPanels(HOME.panels);
+                    openSubScreen(HOME);
+                });
+
+                // Estado inicial: Início aberto, com 1 painel
+                pinnedBtn = homeBtn;
+                setNavActive(homeBtn);
+                applyPanels(HOME.panels);
+                openSubScreen(HOME);
 
                 window.addEventListener('resize', reclamp);
             })();
