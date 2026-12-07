@@ -1,129 +1,1543 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Design Pattern</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="style.css">
+        <title>Document</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+        <style>
+            /* Cor única de todas as bordas e linhas: altere aqui */
+            :root {
+                --line-color: gray;
+            }
+            .material-symbols-outlined {
+                font-variation-settings:
+                    'FILL' 0,
+                    'wght' 200,
+                    'GRAD' 200,
+                    'opsz' 48
+            }
+            [hidden] {
+                display: none !important;
+            }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                font-family: 'Google Sans Flex', sans-serif;
+                padding: 4px;
+                display: grid;
+                height: 100dvh;
+                grid-template-columns: 200px 1fr;
+                grid-template-rows: 48px 1fr 48px;
+                gap: 0;
+                grid-template-areas:
+                    'm-header m-header'
+                    'm-nav m-main'
+                    'm-footer m-footer'
+                ;
+            }
+            .m-header {
+                grid-area: m-header;
+                position: relative;
+                display: flex;
+                align-items: center;
+                padding: 0 12px;
+            }
+            .m-header-icon {
+                font-size: 24px;
+                background: #e0e0e0;
+                border-radius: 8px;
+                padding: 4px;
+            }
+            .m-title {
+                margin-left: 8px;
+                font-size: 16px;
+                font-weight: 600;
+            }
+            .m-nav {
+                grid-area: m-nav;
+                border: solid 1px var(--line-color);
+                border-radius: 16px;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                padding: 8px;
+            }
+            .m-nav button {
+                width: 100%;
+                border: none;
+                background: none;
+                cursor: pointer;
+                color: inherit;
+                font: inherit;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 12px;
+                padding: 8px 16px;
+                border-radius: 20px;
+                text-align: left;
+            }
+            .m-nav-pill {
+                width: 24px;
+                height: 24px;
+                flex-shrink: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .m-nav-label {
+                font-size: 14px;
+                color: #3c4043;
+                white-space: nowrap;
+            }
+            .m-nav .m-nav-toggle {
+                width: 72px;
+                height: 40px;
+                padding: 0;
+                justify-content: center;
+                align-self: flex-start;
+                border-radius: 20px;
+                flex-shrink: 0;
+            }
+            /* Nav compacta: ícone com rótulo embaixo */
+            body[data-nav="compact"] {
+                grid-template-columns: 88px 1fr;
+            }
+            #m-nav[data-compact="true"] button:not(.m-nav-toggle) {
+                width: 72px;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 4px;
+                padding: 4px 0;
+                text-align: center;
+                align-self: flex-start;
+            }
+            #m-nav[data-compact="true"] .m-nav-label {
+                font-size: 12px;
+            }
+            /* Compacta: o indicador de ativo fica só no ícone */
+            #m-nav[data-compact="true"] button[aria-pressed="true"] {
+                background: none;
+            }
+            #m-nav[data-compact="true"] button:hover {
+                background: none;
+            }
+            #m-nav[data-compact="true"] .m-nav-pill {
+                width: 56px;
+                height: 32px;
+                border-radius: 16px;
+            }
+            #m-nav[data-compact="true"] button:hover .m-nav-pill {
+                background: #0000001a;
+            }
+            #m-nav[data-compact="true"] button[aria-pressed="true"] .m-nav-pill {
+                background: #d3e3fd;
+            }
+            .m-nav button:hover {
+                background: #0000001a;
+            }
+            .m-nav button[aria-pressed="true"] {
+                background: #d3e3fd;
+            }
+            .m-main {
+                display: grid;
+                grid-area: m-main;
+                #m-section {
+                    display: grid;
+                    position: relative;
+                    grid-template-columns: var(--pane-1-w, 300px) 1fr var(--pane-3-w, 240px);
+                    gap: 4px;
+                    .m-pane {
+                        display: grid;
+                        grid-template-rows: 48px 1px 1fr;
+                        border: solid 1px var(--line-color);
+                        border-radius: 16px;
+                        min-width: 0;
+                        header {
+                            height: 48px;
+                            display: flex;
+                            align-items: center;
+                            padding: 0 11px;
+                        }
+                        .divider {
+                            height: 1px;
+                            width: 100%;
+                            background: var(--line-color);
+                        }
+                    }
+                }
+            }
+            /* Modo 1: só o painel Lista */
+            #m-section[data-layout="1"] {
+                grid-template-columns: 1fr;
+            }
+            #m-section[data-layout="1"] > :not(#m-pane-1) {
+                display: none;
+            }
+            /* Modo 2: Lista + Documento */
+            #m-section[data-layout="2"] {
+                grid-template-columns: var(--pane-1-w, 300px) 1fr;
+            }
+            #m-section[data-layout="2"] > #m-pane-3,
+            #m-section[data-layout="2"] > #m-resizer-2 {
+                display: none;
+            }
+            #m-section[data-layout="2"] #m-open-props {
+                display: none;
+            }
+            /* Modo 3: começa com Lista + Documento; o botão do Documento abre o terceiro painel */
+            #m-section[data-layout="3"][data-third="closed"] {
+                grid-template-columns: var(--pane-1-w, 300px) 1fr;
+            }
+            #m-section[data-layout="3"][data-third="closed"] > #m-pane-3,
+            #m-section[data-layout="3"][data-third="closed"] > #m-resizer-2 {
+                display: none;
+            }
+            .m-footer {
+                grid-area: m-footer;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 12px;
+            }
+            .m-shortcuts {
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 16px;
+                flex-wrap: nowrap;
+                overflow: hidden;
+                min-width: 0;
+            }
+            .m-version {
+                font-size: 12px;
+                color: #5f6368;
+                white-space: nowrap;
+                margin-right: 16px;
+            }
+            .m-shortcut {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 12px;
+                color: #5f6368;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+            .m-shortcut kbd {
+                font-family: inherit;
+                font-size: 11px;
+                padding: 1px 6px;
+                border: solid 1px var(--line-color);
+                border-radius: 4px;
+                color: #1f1f1f;
+            }
+            /* Omnibar no centro do header e perfil à direita */
+            .m-omnibar {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                width: clamp(160px, calc(100% - 320px), 480px);
+                height: 36px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 0 14px;
+                border: solid 1px var(--line-color);
+                border-radius: 18px;
+                color: #5f6368;
+            }
+            .m-omnibar input {
+                flex: 1;
+                min-width: 0;
+                border: none;
+                outline: none;
+                background: none;
+                font: inherit;
+                font-size: 14px;
+                color: #1f1f1f;
+            }
+            .m-profile {
+                margin-left: auto;
+                width: 36px;
+                height: 36px;
+                border: none;
+                border-radius: 50%;
+                background: none;
+                color: #5f6368;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+            .m-profile .material-symbols-outlined {
+                font-size: 32px;
+            }
+            .m-profile:hover {
+                background: #0000001a;
+            }
+            .m-list {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                padding: 12px;
+                overflow-y: auto;
+            }
+            .m-card {
+                border: solid 1px var(--line-color);
+                border-radius: 12px;
+                padding: 12px;
+            }
+            .m-card[role="button"] {
+                cursor: pointer;
+            }
+            .m-card[role="button"]:hover {
+                background: #0000000d;
+            }
+            .m-card.is-selected {
+                background: #e0e0e0;
+            }
+            .m-card h3 {
+                font-size: 15px;
+                font-weight: 600;
+                margin-bottom: 4px;
+            }
+            .m-card p {
+                font-size: 13px;
+                color: #5f6368;
+            }
+            /* Lista em linhas: um bloco com divisórias, como na referência */
+            .m-rows {
+                border: solid 1px var(--line-color);
+                border-radius: 16px;
+                overflow: hidden;
+            }
+            .m-row {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 16px;
+                border-top: solid 1px var(--line-color);
+                cursor: pointer;
+            }
+            .m-rows > .m-row:first-child {
+                border-top: none;
+            }
+            /* Painel de detalhes vazio: sem header nem divisória, só o conteúdo de estado vazio */
+            .m-main #m-section #m-pane-2[data-empty="true"] {
+                grid-template-rows: minmax(0, 1fr);
+            }
+            .m-main #m-section #m-pane-2[data-empty="true"] > header,
+            .m-main #m-section #m-pane-2[data-empty="true"] > .divider {
+                display: none;
+            }
+            .m-row[hidden] {
+                display: none;
+            }
+            .m-row:hover {
+                background: #0000000d;
+            }
+            .m-row.is-selected {
+                background: #e0e0e0;
+            }
+            .m-row-icon {
+                font-size: 24px;
+                color: #5f6368;
+                flex-shrink: 0;
+            }
+            .m-row-text {
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+            }
+            .m-row-title {
+                font-size: 14px;
+                font-weight: 600;
+                color: #1f1f1f;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .m-row-desc {
+                font-size: 12px;
+                color: #5f6368;
+            }
+            .m-row-actions {
+                display: flex;
+                gap: 12px;
+                color: #5f6368;
+                opacity: 0;
+            }
+            .m-row-actions .material-symbols-outlined {
+                font-size: 20px;
+            }
+            .m-row:hover .m-row-actions,
+            .m-row.is-selected .m-row-actions {
+                opacity: 1;
+            }
+            /* Grupos de itens na lista: título do grupo + bloco de linhas */
+            .m-group {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .m-group > .m-sub-section {
+                margin: 4px 4px 0;
+            }
+            .m-group[hidden] {
+                display: none;
+            }
+            .m-action {
+                margin-top: 8px;
+                padding: 8px 12px;
+                border: solid 1px var(--line-color);
+                border-radius: 8px;
+                background: none;
+                color: inherit;
+                font: inherit;
+                font-size: 13px;
+                cursor: pointer;
+            }
+            .m-action:hover {
+                background: #0000001a;
+            }
+            .m-empty {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                gap: 4px;
+                padding: 24px;
+            }
+            .m-empty-icon {
+                width: 96px;
+                height: 96px;
+                margin-bottom: 12px;
+                border-radius: 50%;
+                background: #f1f3f4;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .m-empty-icon .material-symbols-outlined {
+                font-size: 48px;
+                color: #5f6368;
+            }
+            .m-empty h3 {
+                font-size: 18px;
+                font-weight: 500;
+                color: #1f1f1f;
+            }
+            .m-empty p {
+                font-size: 14px;
+                color: #5f6368;
+                max-width: 240px;
+                line-height: 1.5;
+            }
+            /* Submenu ao lado da nav (ex.: Modelos) */
+            /* Nav e submenu formam um bloco só: sem espaço entre eles e uma divisória compartilhada */
+            body[data-sub="open"] {
+                column-gap: 0;
+            }
+            body[data-sub="open"] .m-nav {
+                border-right: solid 1px var(--line-color);
+                border-radius: 16px 0 0 16px;
+            }
+            /* Animação suave: a coluna do submenu abre/fecha e o conteúdo faz fade */
+            .m-nav {
+                transition: border-radius 220ms ease, border-color 220ms ease;
+            }
+            /* O respiro de 4px fica dentro da main, para animar junto com a coluna */
+            #m-main {
+                grid-template-columns: 0px 1fr;
+                column-gap: 0;
+                padding-left: 4px;
+                transition: grid-template-columns 220ms ease, column-gap 220ms ease, padding-left 220ms ease;
+            }
+            #m-main[data-sub="open"] {
+                grid-template-columns: 280px 1fr;
+                column-gap: 4px;
+                padding-left: 0;
+            }
+            #m-main .m-submenu {
+                overflow: hidden;
+                min-width: 0;
+                opacity: 1;
+                visibility: visible;
+                transition: opacity 180ms ease, visibility 180ms ease, border-color 180ms ease;
+            }
+            #m-main:not([data-sub="open"]) .m-submenu {
+                opacity: 0;
+                visibility: hidden;
+                border-color: transparent;
+            }
+            .m-submenu {
+                border: solid 1px var(--line-color);
+                border-left: none;
+                border-radius: 0 16px 16px 0;
+                padding: 16px 12px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                overflow-y: auto;
+                min-height: 0;
+            }
+            .m-sub-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 4px;
+                margin-bottom: 4px;
+            }
+            .m-sub-heading {
+                font-size: 13px;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+                color: #5f6368;
+            }
+            .m-sub-section {
+                margin: 12px 4px 4px;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+                color: #5f6368;
+                text-transform: uppercase;
+            }
+            .m-sub-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                border: solid 1px var(--line-color);
+                border-radius: 12px;
+                padding: 12px;
+            }
+            .m-sub-icon {
+                font-size: 24px;
+                color: #5f6368;
+                flex-shrink: 0;
+            }
+            .m-sub-text {
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+            }
+            .m-sub-title {
+                font-size: 14px;
+                font-weight: 500;
+                color: #1f1f1f;
+            }
+            .m-sub-desc {
+                font-size: 12px;
+                color: #5f6368;
+            }
+            .m-field {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                font-size: 13px;
+                color: #5f6368;
+            }
+            .m-field input {
+                padding: 8px 10px;
+                border: solid 1px var(--line-color);
+                border-radius: 8px;
+                font: inherit;
+                font-size: 14px;
+                color: #1f1f1f;
+                background: none;
+            }
+            .m-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 13px;
+            }
+            .m-table th,
+            .m-table td {
+                text-align: left;
+                padding: 8px;
+                border-bottom: solid 1px var(--line-color);
+            }
+            .m-table th {
+                color: #5f6368;
+                font-weight: 500;
+            }
+            .m-list > * {
+                flex-shrink: 0;
+            }
+            .m-tiles {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 8px;
+            }
+            .m-tile {
+                border: solid 1px var(--line-color);
+                border-radius: 12px;
+                padding: 12px;
+                min-height: 96px;
+            }
+            .m-tile h3 {
+                font-size: 14px;
+                font-weight: 600;
+            }
+            .m-tile p {
+                font-size: 12px;
+                color: #5f6368;
+            }
+            /* Calendário do mês (sub tela de Mult 2) */
+            /* Painéis: a coluna ocupa só a largura do painel e nada vaza para fora dele */
+            .m-pane {
+                grid-template-columns: minmax(0, 1fr);
+                min-width: 0;
+                min-height: 0;
+                overflow: hidden;
+            }
+            /* Calendário: as células são o próprio painel, separadas só por linhas finas */
+            #m-pane-1 > main:has(.m-cal) {
+                padding: 0;
+                overflow: hidden;
+            }
+            .m-cal {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+                flex: 1 1 auto;
+                min-height: 0;
+            }
+            .m-list > .m-cal {
+                flex-shrink: 1;
+            }
+            .m-cal-title {
+                font-size: 16px;
+                font-weight: 600;
+                padding: 12px 16px;
+                border-bottom: solid 1px var(--line-color);
+            }
+            .m-cal-grid {
+                display: grid;
+                grid-template-columns: repeat(7, minmax(0, 1fr));
+                grid-template-rows: auto repeat(6, minmax(0, 1fr));
+                gap: 0;
+                flex: 1 1 auto;
+                min-height: 0;
+            }
+            .m-cal-wd {
+                text-align: center;
+                font-size: 11px;
+                color: #5f6368;
+                padding: 6px 0;
+                border-bottom: solid 1px var(--line-color);
+            }
+            .m-cal-blank,
+            .m-cal-day {
+                min-height: 0;
+                overflow: hidden;
+                border-right: solid 1px var(--line-color);
+                border-bottom: solid 1px var(--line-color);
+            }
+            .m-cal-blank:nth-child(7n),
+            .m-cal-day:nth-child(7n) {
+                border-right: none;
+            }
+            .m-cal-day {
+                border-radius: 0;
+                padding: 6px;
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                min-width: 0;
+            }
+            .m-cal-num {
+                font-size: 12px;
+                color: #1f1f1f;
+            }
+            .m-cal-event {
+                border: none;
+                background: #d3e3fd;
+                border-radius: 4px;
+                padding: 2px 4px;
+                font: inherit;
+                font-size: 10px;
+                text-align: left;
+                color: #1f1f1f;
+                cursor: pointer;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .m-cal-event {
+                display: block;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+            .m-cal-event.is-selected {
+                background: #a8c7fa;
+            }
+            /* Nada do calendário pode vazar do painel */
+            .m-cal,
+            .m-cal-grid,
+            .m-cal-grid > *,
+            .m-cal-title {
+                min-width: 0;
+                max-width: 100%;
+            }
+            .m-cal-title {
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+            }
+            .m-cal-day {
+                overflow: hidden;
+            }
+            .m-cal-day.m-cal-out .m-cal-num {
+                opacity: 0.4;
+            }
+            .m-cal-day.m-cal-out {
+                background: #0000000a;
+            }
+            /* Sub itens com o mesmo estilo dos itens da nav */
+            .m-submenu .m-sub-item {
+                width: 100%;
+                border: none;
+                background: none;
+                border-radius: 20px;
+                padding: 8px 16px;
+                gap: 12px;
+                font: inherit;
+                color: inherit;
+                text-align: left;
+                justify-content: flex-start;
+                flex-direction: row;
+                align-items: center;
+                cursor: pointer;
+            }
+            .m-submenu .m-sub-item:hover {
+                background: #0000001a;
+            }
+            .m-submenu .m-sub-item.is-selected {
+                background: #d3e3fd;
+            }
+            .m-use {
+                padding: 4px 14px;
+                border: solid 1px var(--line-color);
+                border-radius: 16px;
+                background: none;
+                color: #1f1f1f;
+                font: inherit;
+                font-size: 13px;
+                cursor: pointer;
+                flex-shrink: 0;
+            }
+            .m-use:hover {
+                background: #0000001a;
+            }
+            /* Busca no header da Lista: o header cresce para mostrar a barra */
+            .m-search {
+                display: none;
+                order: 3;
+                width: 100%;
+                height: 40px;
+                align-items: center;
+                gap: 8px;
+                padding: 0 12px;
+                border: solid 1px var(--line-color);
+                border-radius: 20px;
+                color: #5f6368;
+            }
+            .m-search input {
+                flex: 1;
+                min-width: 0;
+                border: none;
+                outline: none;
+                background: none;
+                font: inherit;
+                font-size: 14px;
+                color: #1f1f1f;
+            }
+            #m-section #m-pane-1[data-search="open"] {
+                grid-template-rows: 96px 1px 1fr;
+            }
+            #m-section #m-pane-1[data-search="open"] > header {
+                height: 96px;
+                flex-wrap: wrap;
+                align-content: center;
+                row-gap: 8px;
+            }
+            #m-pane-1[data-search="open"] .m-search {
+                display: flex;
+            }
+            .m-close {
+                margin-left: auto;
+                width: 32px;
+                height: 32px;
+                border: none;
+                background: none;
+                border-radius: 8px;
+                cursor: pointer;
+                color: inherit;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .m-close:hover {
+                background: #0000001a;
+            }
+            #m-search-toggle[aria-expanded="true"] {
+                background: #d3e3fd;
+            }
+            .m-resizer {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: calc(var(--pane-1-w, 300px) - 2px);
+                width: 8px;
+                cursor: col-resize;
+                touch-action: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--line-color);
+                user-select: none;
+            }
+            #m-resizer-2 {
+                left: auto;
+                right: calc(var(--pane-3-w, 240px) - 2px);
+            }
+            .m-resizer::after {
+                content: "";
+                width: 2px;
+                height: 2px;
+                border-radius: 50%;
+                background: var(--line-color);
+                box-shadow: 0 -4px 0 var(--line-color), 0 4px 0 var(--line-color);
+            }
+        </style>
     </head>
     <body>
-        <header id="mHeader">
-            <div class="header-left">
-                <div id="mLogo"><span class="material-symbols-rounded">terminal</span></div>
-                <ul id="mMenu">
-                    <li>Item 1</li>
-                    <li>Item 2</li>
-                    <li>Item 3</li>
-                </ul>
-            </div>
-
-            <div class="header-center">
-                <div id="smartSearchBar" class="smart-search-bar" role="search">
-                    <span class="material-symbols-rounded search-icon">search</span>
-                    <input type="text" id="smartSearchInput" class="smart-search-input" placeholder="Buscar apólices, seguradoras, pessoas ou comandos (ex: apolice: bradesco claudio)... (Ctrl + K)" autocomplete="off" spellcheck="false">
-                    <kbd class="search-shortcut-badge">Ctrl K</kbd>
-                </div>
-                <div id="searchDropdown" class="search-dropdown" style="display: none;">
-                    <div id="searchResults" class="search-results"></div>
-                    <div class="search-footer">
-                        <span><kbd>Tab</kbd> Completar</span>
-                        <span><kbd>↑</kbd><kbd>↓</kbd> Navegar</span>
-                        <span><kbd>↵</kbd> Selecionar</span>
-                        <span><kbd>Alt</kbd>+<kbd>←</kbd><kbd>→</kbd> Mover View</span>
-                        <span><kbd>Esc</kbd> Fechar</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="header-right" aria-hidden="true"></div>
+        <header id="m-header" class="m-header">
+            <span class="material-symbols-outlined m-header-icon">dashboard</span>
+            <h1 class="m-title">Aplicativo</h1>
+            <label class="m-omnibar">
+                <span class="material-symbols-outlined">search</span>
+                <input id="m-omnibar-input" type="search" placeholder="Pesquisar em tudo" aria-label="Pesquisar em tudo">
+            </label>
+            <button id="m-profile" class="m-profile" type="button" aria-label="Perfil" title="Perfil"><span class="material-symbols-outlined">account_circle</span></button>
         </header>
-
-        <nav id="mNav">
-            <div class="nav-logo"><span class="material-symbols-rounded">code_blocks</span></div>
-            <div class="nav-divider" aria-hidden="true"></div>
-            <ul>
-                <li id="navItemExplorer" class="nav-item is-active" title="Explorador de Views (Item 1)">
-                    <span class="material-symbols-rounded">folder_open</span>
-                </li>
-                <li class="nav-item" title="Pesquisa">
-                    <span class="material-symbols-rounded">search</span>
-                </li>
-                <li class="nav-item" title="Configurações">
-                    <span class="material-symbols-rounded">settings</span>
-                </li>
-            </ul>
+        <nav id="m-nav" class="m-nav" data-compact="false">
+            <button id="m-nav-toggle" class="m-nav-toggle" type="button" aria-label="Mostrar ou ocultar rótulos da barra" aria-expanded="true" title="Recolher barra"><span id="m-nav-toggle-icon" class="material-symbols-outlined">menu_open</span></button>
+            <button id="m-sub-toggle" type="button" data-menu="mult" aria-pressed="false" title="Mult"><span class="m-nav-pill"><span class="material-symbols-outlined">view_list</span></span><span class="m-nav-label">Mult</span></button>
+            <button id="m-sub-toggle-2" type="button" data-menu="mult2" aria-pressed="false" title="Mult 2"><span class="m-nav-pill"><span class="material-symbols-outlined">format_list_bulleted</span></span><span class="m-nav-label">Mult 2</span></button>
+            <button type="button" data-layout="1" aria-pressed="false" title="1 painel"><span class="m-nav-pill"><span class="material-symbols-outlined">crop_square</span></span><span class="m-nav-label">1 painel</span></button>
+            <button type="button" data-layout="2" aria-pressed="true" title="2 painéis"><span class="m-nav-pill"><span class="material-symbols-outlined">view_column</span></span><span class="m-nav-label">2 painéis</span></button>
+            <button type="button" data-layout="3" aria-pressed="false" title="3 painéis"><span class="m-nav-pill"><span class="material-symbols-outlined">view_week</span></span><span class="m-nav-label">3 painéis</span></button>
         </nav>
-
-        <div id="mNavDivider" aria-hidden="true"></div>
-
-        <aside id="mAside">
-            <header class="aside-header">
-                <span class="aside-title">VIEWS</span>
-                <div class="aside-actions">
-                    <button id="btnToggleLayout" class="aside-btn" title="Alternar layout (Empilhado / Lado a Lado)" type="button">
-                        <span class="material-symbols-rounded">view_agenda</span>
-                    </button>
-                    <div class="aside-add-wrapper">
-                        <button id="btnAddSection" class="aside-btn" title="Adicionar nova view" type="button">
-                            <span class="material-symbols-rounded">add</span>
-                        </button>
-                        <div id="addViewMenu" class="add-view-dropdown" style="display: none;">
-                            <div class="dropdown-header">Tipo de View</div>
-                            <button class="add-view-opt" data-type="kanban" type="button">
-                                <span class="material-symbols-rounded opt-icon">view_kanban</span>
-                                <div class="opt-info">
-                                    <span class="opt-title">Quadro Kanban</span>
-                                    <span class="opt-desc">Colunas com toggle para Galeria</span>
-                                </div>
-                            </button>
-                            <button class="add-view-opt" data-type="gallery" type="button">
-                                <span class="material-symbols-rounded opt-icon">grid_view</span>
-                                <div class="opt-info">
-                                    <span class="opt-title">Visão Galeria</span>
-                                    <span class="opt-desc">Grade de cards pesquisável</span>
-                                </div>
-                            </button>
-                            <button class="add-view-opt" data-type="table" type="button">
-                                <span class="material-symbols-rounded opt-icon">table_rows</span>
-                                <div class="opt-info">
-                                    <span class="opt-title">Visão Tabela</span>
-                                    <span class="opt-desc">Linhas e colunas com ordenação</span>
-                                </div>
-                            </button>
-                            <button class="add-view-opt" data-type="list-detail" type="button">
-                                <span class="material-symbols-rounded opt-icon">view_sidebar</span>
-                                <div class="opt-info">
-                                    <span class="opt-title">Lista & Detalhes</span>
-                                    <span class="opt-desc">Consulta rápida sem abrir novas views</span>
-                                </div>
-                            </button>
-                            <button class="add-view-opt" data-type="doc" type="button">
-                                <span class="material-symbols-rounded opt-icon">description</span>
-                                <div class="opt-info">
-                                    <span class="opt-title">Documento</span>
-                                    <span class="opt-desc">Anotações e especificações</span>
-                                </div>
-                            </button>
-                        </div>
-                    </div>
-                    <button id="btnCloseAsideMobile" class="aside-btn aside-close-mobile" title="Recolher painel" type="button">
-                        <span class="material-symbols-rounded">expand_more</span>
-                    </button>
+        <main id="m-main" class="m-main">
+            <aside id="m-submenu" class="m-submenu" aria-label="Mult">
+                <div class="m-sub-header">
+                    <span class="m-sub-heading">Mult</span>
                 </div>
-            </header>
-            <div id="asideSectionList" class="aside-section-list"></div>
-            <span class="aside-indicator" title="Arraste para redimensionar"><span class="indicator-dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span></span>
-        </aside>
+                <div class="m-sub-item"><span class="m-sub-title">Item 1</span></div>
+                <div class="m-sub-item"><span class="m-sub-title">Item 2</span></div>
+                <div class="m-sub-item"><span class="m-sub-title">Item 3</span></div>
+                <div class="m-sub-item"><span class="m-sub-title">Item 4</span></div>
+                <div class="m-sub-item"><span class="m-sub-title">Item 5</span></div>
+                <div class="m-sub-item"><span class="m-sub-title">Item 6</span></div>
+                <div class="m-sub-item"><span class="m-sub-title">Item 7</span></div>
+                <div class="m-sub-item"><span class="m-sub-title">Item 8</span></div>
+                <div class="m-sub-item"><span class="m-sub-title">Item 9</span></div>
+                <div class="m-sub-item"><span class="m-sub-title">Item 10</span></div>
+                <div class="m-sub-item"><span class="m-sub-title">Item 11</span></div>
+                <div class="m-sub-item"><span class="m-sub-title">Item 12</span></div>
+            </aside>
+            <section id="m-section" class="m-section" data-layout="2" data-third="closed">
+                <div id="m-pane-1" class="m-pane">
+                    <header>
+                        <span class="material-symbols-outlined m-header-icon">list</span>
+                        <h2 class="m-title">Lista</h2>
+                        <button id="m-search-toggle" class="m-close" type="button" aria-label="Buscar na lista" aria-expanded="false" title="Buscar"><span id="m-search-icon" class="material-symbols-outlined">search</span></button>
+                        <label class="m-search">
+                            <span class="material-symbols-outlined">search</span>
+                            <input id="m-search-input" type="search" placeholder="Buscar na lista" aria-label="Buscar na lista">
+                        </label>
+                    </header>
 
-        <main id="mMain">
-            <!-- Renderizado dinamicamente pelo main.js -->
+                    <span class="divider"></span>
+                    <main class="m-list">
+                        <section class="m-group">
+                        <h4 class="m-sub-section">Hoje</h4>
+                        <div class="m-rows">
+                            <article class="m-row" role="button" tabindex="0">
+                                <span class="material-symbols-outlined m-row-icon">description</span>
+                                <div class="m-row-text"><h3 class="m-row-title">Item 1</h3><p class="m-row-desc">Descrição do primeiro item da lista.</p></div>
+                                <span class="m-row-actions"><span class="material-symbols-outlined">edit</span><span class="material-symbols-outlined">content_copy</span><span class="material-symbols-outlined">delete</span></span>
+                            </article>
+                            <article class="m-row" role="button" tabindex="0">
+                                <span class="material-symbols-outlined m-row-icon">table_chart</span>
+                                <div class="m-row-text"><h3 class="m-row-title">Item 2</h3><p class="m-row-desc">Descrição do segundo item da lista.</p></div>
+                                <span class="m-row-actions"><span class="material-symbols-outlined">edit</span><span class="material-symbols-outlined">content_copy</span><span class="material-symbols-outlined">delete</span></span>
+                            </article>
+                            <article class="m-row" role="button" tabindex="0">
+                                <span class="material-symbols-outlined m-row-icon">grid_view</span>
+                                <div class="m-row-text"><h3 class="m-row-title">Item 3</h3><p class="m-row-desc">Descrição do terceiro item da lista.</p></div>
+                                <span class="m-row-actions"><span class="material-symbols-outlined">edit</span><span class="material-symbols-outlined">content_copy</span><span class="material-symbols-outlined">delete</span></span>
+                            </article>
+                        </div>
+                        </section>
+                    </main>
+                </div>
+                <div id="m-resizer" class="m-resizer" role="separator" aria-orientation="vertical" title="Arraste para redimensionar (duplo clique reseta)"></div>
+                <div id="m-pane-2" class="m-pane" data-empty="true">
+                    <header><span class="material-symbols-outlined m-header-icon">description</span><h2 class="m-title">Documento</h2><button id="m-close-doc" class="m-close" type="button" aria-label="Fechar documento" title="Fechar"><span class="material-symbols-outlined">close</span></button></header>
+                    <span class="divider"></span>
+                    <main class="m-list">
+                        <div id="m-doc-empty" class="m-empty">
+                            <div class="m-empty-icon"><span class="material-symbols-outlined">description</span></div>
+                            <h3>Nenhum item selecionado</h3>
+                            <p>Clique em um item da lista para ver os detalhes aqui.</p>
+                        </div>
+                        <article id="m-doc-content" class="m-card" hidden>
+                            <h3 id="m-doc-title"></h3>
+                            <p id="m-doc-text"></p>
+                            <button id="m-open-props" class="m-action" type="button">Abrir propriedades</button>
+                        </article>
+                    </main>
+                </div>
+                <div id="m-resizer-2" class="m-resizer" role="separator" aria-orientation="vertical" title="Arraste para redimensionar (duplo clique reseta)"></div>
+                <div id="m-pane-3" class="m-pane">
+                    <header><span class="material-symbols-outlined m-header-icon">tune</span><h2 class="m-title">Propriedades</h2><button id="m-close-props" class="m-close" type="button" aria-label="Fechar propriedades" title="Fechar"><span class="material-symbols-outlined">close</span></button></header>
+                    <span class="divider"></span>
+                    <main class="m-list">
+                        <div class="m-empty">
+                            <div class="m-empty-icon"><span class="material-symbols-outlined">tune</span></div>
+                            <h3 id="m-props-title">Propriedades</h3>
+                            <p id="m-props-text">Selecione um item na lista.</p>
+                        </div>
+                    </main>
+                </div>
+            </section>
         </main>
+        <footer id="m-footer" class="m-footer">
+            <span class="m-version">v1.0.0</span>
+            <div id="m-shortcuts" class="m-shortcuts"></div>
+        </footer>
+        <script>
+            (function () {
+                const section = document.getElementById('m-section');
+                const pane1 = document.getElementById('m-pane-1');
+                const pane3 = document.getElementById('m-pane-3');
+                const resizer1 = document.getElementById('m-resizer');
+                const resizer2 = document.getElementById('m-resizer-2');
+                const docEmpty = document.getElementById('m-doc-empty');
+                const docContent = document.getElementById('m-doc-content');
+                const docTitle = document.getElementById('m-doc-title');
+                const docText = document.getElementById('m-doc-text');
+                const openProps = document.getElementById('m-open-props');
+                const propsTitle = document.getElementById('m-props-title');
+                const propsText = document.getElementById('m-props-text');
+                const MIN = 120;
+                const GAP = 4;
+                const DEFAULT_P1 = 300;
+                const DEFAULT_P3 = 240;
 
-        <footer id="mFooter">f</footer>
+                function layout() {
+                    return section.dataset.layout;
+                }
 
-        <script src="main.js"></script>
+                function thirdOpen() {
+                    return layout() === '3' && section.dataset.third === 'open';
+                }
+
+                function currentVar(name, fallback) {
+                    const v = parseFloat(section.style.getPropertyValue(name));
+                    return isNaN(v) ? fallback : v;
+                }
+
+                function setP1(px) {
+                    const W = section.clientWidth;
+                    const p3 = thirdOpen() ? currentVar('--pane-3-w', DEFAULT_P3) : 0;
+                    const gaps = thirdOpen() ? 2 * GAP : GAP;
+                    const max = W - gaps - p3 - MIN;
+                    const v = Math.max(MIN, Math.min(px, max));
+                    section.style.setProperty('--pane-1-w', v + 'px');
+                }
+
+                function setP3(px) {
+                    const W = section.clientWidth;
+                    const p1 = currentVar('--pane-1-w', DEFAULT_P1);
+                    const max = W - 2 * GAP - p1 - MIN;
+                    const v = Math.max(MIN, Math.min(px, max));
+                    section.style.setProperty('--pane-3-w', v + 'px');
+                }
+
+                function reclamp() {
+                    if (layout() !== '1') setP1(currentVar('--pane-1-w', DEFAULT_P1));
+                    if (thirdOpen()) setP3(currentVar('--pane-3-w', DEFAULT_P3));
+                }
+
+                function startDrag(handle, getStart, onMove) {
+                    handle.addEventListener('pointerdown', function (e) {
+                        e.preventDefault();
+                        handle.setPointerCapture(e.pointerId);
+                        const startX = e.clientX;
+                        const startW = getStart();
+
+                        function move(ev) {
+                            onMove(startW, ev.clientX - startX);
+                        }
+                        function up(ev) {
+                            handle.releasePointerCapture(ev.pointerId);
+                            handle.removeEventListener('pointermove', move);
+                            handle.removeEventListener('pointerup', up);
+                            handle.removeEventListener('pointercancel', up);
+                        }
+                        handle.addEventListener('pointermove', move);
+                        handle.addEventListener('pointerup', up);
+                        handle.addEventListener('pointercancel', up);
+                    });
+                }
+
+                startDrag(resizer1, () => pane1.offsetWidth, (start, dx) => setP1(start + dx));
+                startDrag(resizer2, () => pane3.offsetWidth, (start, dx) => setP3(start - dx));
+
+                resizer1.addEventListener('dblclick', function () {
+                    section.style.removeProperty('--pane-1-w');
+                    reclamp();
+                });
+                resizer2.addEventListener('dblclick', function () {
+                    section.style.removeProperty('--pane-3-w');
+                    reclamp();
+                });
+
+                // Busca na Lista: abre/fecha a barra e filtra os cards
+                const pane1El = document.getElementById('m-pane-1');
+                const searchToggle = document.getElementById('m-search-toggle');
+                const searchInput = document.getElementById('m-search-input');
+
+                function filterList() {
+                    const q = searchInput.value.trim().toLowerCase();
+                    document.querySelectorAll('#m-pane-1 .m-row').forEach(function (card) {
+                        const text = card.textContent.toLowerCase();
+                        card.hidden = q !== '' && !text.includes(q);
+                    });
+                    // Esconde o grupo inteiro quando nenhum item dele sobrou na busca
+                    document.querySelectorAll('#m-pane-1 .m-group').forEach(function (g) {
+                        g.hidden = q !== '' && !g.querySelector('.m-row:not([hidden])');
+                    });
+                }
+
+                searchToggle.addEventListener('click', function () {
+                    const open = pane1El.dataset.search !== 'open';
+                    pane1El.dataset.search = open ? 'open' : 'closed';
+                    searchToggle.setAttribute('aria-expanded', String(open));
+                    document.getElementById('m-search-icon').textContent = open ? 'close' : 'search';
+                    if (open) {
+                        searchInput.focus();
+                    } else {
+                        searchInput.value = '';
+                        filterList();
+                    }
+                });
+
+                searchInput.addEventListener('input', filterList);
+
+                // Seleção de item: mostra no Documento e nas Propriedades
+                function selectItem(card) {
+                    document.querySelectorAll('#m-pane-1 .m-row').forEach(function (c) {
+                        c.classList.toggle('is-selected', c === card);
+                    });
+                    const title = card.querySelector('h3').textContent;
+                    const text = card.querySelector('p').textContent;
+                    setDocEmpty(false);
+                    docEmpty.hidden = true;
+                    docContent.hidden = false;
+                    docTitle.textContent = title;
+                    docText.textContent = text;
+                    propsTitle.textContent = title;
+                    propsText.textContent = text;
+                }
+
+                // Delegação: os cards podem ser recriados ao abrir uma sub tela
+                const pane1Root = document.getElementById('m-pane-1');
+                pane1Root.addEventListener('click', function (e) {
+                    const card = e.target.closest('.m-row[role="button"]');
+                    if (card) selectItem(card);
+                });
+                pane1Root.addEventListener('keydown', function (e) {
+                    const card = e.target.closest('.m-row[role="button"]');
+                    if (card && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        selectItem(card);
+                    }
+                });
+
+                // Painel de detalhes: sem header quando vazio, com header quando há item selecionado
+                const doc2Pane = document.getElementById('m-pane-2');
+                function setDocEmpty(isEmpty) {
+                    doc2Pane.dataset.empty = String(isEmpty);
+                }
+
+                // Estado "nada aberto": limpa a seleção e volta ao texto inicial
+                function clearSelection() {
+                    document.querySelectorAll('#m-pane-1 .m-row').forEach(function (c) {
+                        c.classList.remove('is-selected');
+                    });
+                    docContent.hidden = true;
+                    docEmpty.hidden = false;
+                    setDocEmpty(true);
+                    propsTitle.textContent = 'Propriedades';
+                    propsText.textContent = 'Selecione um item na lista.';
+                }
+
+                document.getElementById('m-close-doc').addEventListener('click', clearSelection);
+
+                document.getElementById('m-close-props').addEventListener('click', function () {
+                    section.dataset.third = 'closed';
+                    reclamp();
+                });
+
+                // Botão do Documento abre o terceiro painel (modo 3)
+                openProps.addEventListener('click', function () {
+                    if (layout() !== '3') return;
+                    section.dataset.third = 'open';
+                    reclamp();
+                });
+
+                // Atalhos do rodapé conforme a view aberta
+                const SHORTCUTS = {
+                    default: [
+                        { key: 'Ctrl+N', label: 'Novo' },
+                        { key: 'Ctrl+F', label: 'Filtrar' },
+                        { key: 'Ctrl+E', label: 'Exportar' }
+                    ],
+                    cards: [
+                        { key: 'Ctrl+N', label: 'Novo card' },
+                        { key: 'Ctrl+O', label: 'Ordenar' },
+                        { key: 'Ctrl+A', label: 'Selecionar tudo' }
+                    ],
+                    calendar: [
+                        { key: 'Ctrl+T', label: 'Hoje' },
+                        { key: 'Ctrl+←', label: 'Mês anterior' },
+                        { key: 'Ctrl+→', label: 'Próximo mês' },
+                        { key: 'Ctrl+E', label: 'Novo evento' }
+                    ]
+                };
+
+                function renderShortcuts(view) {
+                    const box = document.getElementById('m-shortcuts');
+                    box.textContent = '';
+                    SHORTCUTS[view].forEach(function (s) {
+                        const item = el('span', 'm-shortcut');
+                        s.key.split('+').forEach(function (k) {
+                            item.appendChild(el('kbd', '', k));
+                        });
+                        item.appendChild(el('span', '', s.label));
+                        box.appendChild(item);
+                    });
+                }
+
+                renderShortcuts('default');
+
+                // Submenus ao lado da nav: cada item com data-menu abre o seu próprio submenu
+                const subMenu = document.getElementById('m-submenu');
+                const mainEl = document.getElementById('m-main');
+                const subHeading = subMenu.querySelector('.m-sub-heading');
+                const menuToggles = document.querySelectorAll('#m-nav [data-menu]');
+                const MENUS = {
+                    mult: {
+                        title: 'Mult',
+                        // Lista de cards no primeiro painel e detalhes no segundo
+                        items: [
+                            { group: 'Projetos', label: 'Item 1', panels: 2, view: 'cards' },
+                            { group: 'Projetos', label: 'Item 2', panels: 2, view: 'cards' },
+                            { group: 'Projetos', label: 'Item 3', panels: 2, view: 'cards' },
+                            { group: 'Projetos', label: 'Item 4', panels: 2, view: 'cards' },
+                            { group: 'Projetos', label: 'Item 5', panels: 2, view: 'cards' },
+                            { group: 'Projetos', label: 'Item 6', panels: 2, view: 'cards' },
+                            { group: 'Arquivo', label: 'Item 7', panels: 2, view: 'cards' },
+                            { group: 'Arquivo', label: 'Item 8', panels: 2, view: 'cards' },
+                            { group: 'Arquivo', label: 'Item 9', panels: 2, view: 'cards' },
+                            { group: 'Arquivo', label: 'Item 10', panels: 2, view: 'cards' },
+                            { group: 'Arquivo', label: 'Item 11', panels: 2, view: 'cards' },
+                            { group: 'Arquivo', label: 'Item 12', panels: 2, view: 'cards' }
+                        ]
+                    },
+                    // Calendário do mês no primeiro painel e detalhes no segundo
+                    mult2: {
+                        title: 'Mult 2',
+                        items: [
+                            { group: '2026', label: 'Dezembro 2026', panels: 2, view: 'calendar', month: [2026, 12] },
+                            { group: '2027', label: 'Janeiro 2027', panels: 2, view: 'calendar', month: [2027, 1] },
+                            { group: '2027', label: 'Fevereiro 2027', panels: 2, view: 'calendar', month: [2027, 2] },
+                            { group: '2027', label: 'Março 2027', panels: 2, view: 'calendar', month: [2027, 3] },
+                            { group: '2027', label: 'Abril 2027', panels: 2, view: 'calendar', month: [2027, 4] },
+                            { group: '2027', label: 'Maio 2027', panels: 2, view: 'calendar', month: [2027, 5] }
+                        ]
+                    }
+                };
+                // Ícone de cada tipo de sub tela (mesmo estilo dos ícones da nav)
+                const KIND_ICON = {
+                    cards: 'view_agenda',
+                    form: 'edit_note',
+                    table: 'table_chart',
+                    text: 'article',
+                    tiles: 'grid_view'
+                };
+                // Só um item da nav fica ativo por vez: um menu ou um dos modos de painel
+                let currentLayout = '2';
+                let currentMenu = null;
+                // Menu escolhido por um item do submenu: o indicador continua nele após fechar
+                let pinnedBtn = null;
+                let closeTimer = null;
+
+                function setNavActive(btn) {
+                    document.querySelectorAll('#m-nav button').forEach(function (b) {
+                        b.setAttribute('aria-pressed', String(b === btn));
+                    });
+                }
+
+                function closeSub() {
+                    mainEl.dataset.sub = 'closed';
+                    document.body.dataset.sub = 'closed';
+                }
+
+                // Cada item do submenu define quantos painéis aparecem (1, 2 ou 3).
+                // O terceiro painel nunca abre sozinho: ele abre pelo botão do Documento.
+                function applyPanels(n) {
+                    section.dataset.layout = String(n);
+                    section.dataset.third = 'closed';
+                    reclamp();
+                }
+
+                function renderMenu(id) {
+                    const cfg = MENUS[id];
+                    subHeading.textContent = cfg.title;
+                    subMenu.querySelectorAll('.m-sub-item, .m-sub-section').forEach(function (n) {
+                        n.remove();
+                    });
+                    let lastGroup = null;
+                    cfg.items.forEach(function (item) {
+                        if (item.group && item.group !== lastGroup) {
+                            const title = document.createElement('div');
+                            title.className = 'm-sub-section';
+                            title.textContent = item.group;
+                            subMenu.appendChild(title);
+                            lastGroup = item.group;
+                        }
+                        const row = document.createElement('button');
+                        row.type = 'button';
+                        row.className = 'm-sub-item';
+                        row.dataset.panels = String(item.panels);
+                        row.dataset.view = item.view;
+                        if (item.month) row.dataset.month = item.month.join('-');
+                        const pill = document.createElement('span');
+                        pill.className = 'm-nav-pill';
+                        const icon = document.createElement('span');
+                        icon.className = 'material-symbols-outlined';
+                        icon.textContent = item.view === 'calendar' ? 'calendar_month' : 'view_agenda';
+                        pill.appendChild(icon);
+                        const label = document.createElement('span');
+                        label.className = 'm-nav-label';
+                        label.textContent = item.label;
+                        row.appendChild(pill);
+                        row.appendChild(label);
+                        subMenu.appendChild(row);
+                    });
+                    currentMenu = id;
+                }
+
+                // Abre ao passar o mouse no item; fecha quando o mouse sai do item e do submenu
+                function openSub(btn) {
+                    clearTimeout(closeTimer);
+                    if (btn.dataset.menu !== currentMenu) renderMenu(btn.dataset.menu);
+                    mainEl.dataset.sub = 'open';
+                    document.body.dataset.sub = 'open';
+                }
+
+                // Regra do triângulo: ao sair de um menu em direção ao submenu, o caminho do mouse
+                // (triângulo entre o ponto de saída e as bordas do submenu) não troca o submenu.
+                let safe = null; // { ax, ay, until }
+                let pointer = { x: -1, y: -1 };
+
+                function sign(p1, p2, p3) {
+                    return (p1.x - p3.x) * (p2.y - p3.y) - (p2.x - p3.x) * (p1.y - p3.y);
+                }
+
+                function inSafeTriangle(p) {
+                    if (!safe || mainEl.dataset.sub !== 'open') return false;
+                    const r = subMenu.getBoundingClientRect();
+                    const a = { x: safe.ax, y: safe.ay };
+                    const b = { x: r.left, y: r.top };
+                    const c = { x: r.left, y: r.bottom };
+                    const d1 = sign(p, a, b);
+                    const d2 = sign(p, b, c);
+                    const d3 = sign(p, c, a);
+                    const hasNeg = d1 < 0 || d2 < 0 || d3 < 0;
+                    const hasPos = d1 > 0 || d2 > 0 || d3 > 0;
+                    return !(hasNeg && hasPos);
+                }
+
+                function scheduleClose() {
+                    clearTimeout(closeTimer);
+                    const delay = safe ? Math.max(150, safe.until - Date.now()) : 150;
+                    closeTimer = setTimeout(function () {
+                        safe = null;
+                        closeSub();
+                        setNavActive(pinnedBtn || document.querySelector('#m-nav button[data-layout="' + currentLayout + '"]'));
+                    }, delay);
+                }
+
+                document.addEventListener('mousemove', function (e) {
+                    pointer = { x: e.clientX, y: e.clientY };
+                    if (safe && Date.now() > safe.until) safe = null;
+                    const over = e.target.closest ? e.target.closest('#m-nav [data-menu]') : null;
+                    if (!over || over.dataset.menu === currentMenu || mainEl.dataset.sub !== 'open') return;
+                    // Sobre outro menu: só ignora enquanto o mouse estiver no caminho até o submenu
+                    if (safe && inSafeTriangle(pointer)) return;
+                    safe = null;
+                    openSub(over);
+                });
+
+                menuToggles.forEach(function (btn) {
+                    btn.addEventListener('mouseenter', function (e) {
+                        const p = { x: e.clientX, y: e.clientY };
+                        if (btn.dataset.menu !== currentMenu && inSafeTriangle(p)) return;
+                        openSub(btn);
+                    });
+                    btn.addEventListener('mouseleave', function (e) {
+                        if (mainEl.dataset.sub === 'open') {
+                            safe = { ax: e.clientX, ay: e.clientY, until: Date.now() + 1000 };
+                        }
+                        scheduleClose();
+                    });
+                    btn.addEventListener('click', function () {
+                        openSub(btn);
+                    });
+                });
+                subMenu.addEventListener('mouseenter', function () {
+                    safe = null;
+                    clearTimeout(closeTimer);
+                });
+                subMenu.addEventListener('mouseleave', scheduleClose);
+
+                // Recalcula as larguras só depois que a coluna termina de animar
+                mainEl.addEventListener('transitionend', function (e) {
+                    if (e.target === mainEl && e.propertyName === 'grid-template-columns') reclamp();
+                });
+
+                // Cada item do submenu abre uma sub tela na Lista (o resto do fluxo continua)
+                function el(tag, cls, text) {
+                    const node = document.createElement(tag);
+                    if (cls) node.className = cls;
+                    if (text !== undefined) node.textContent = text;
+                    return node;
+                }
+
+                // Conteúdo da sub tela conforme o tipo do item
+                function buildKind(kind, name) {
+                    const frag = document.createDocumentFragment();
+                    if (kind === 'form') {
+                        ['Nome', 'Descrição', 'Responsável'].forEach(function (label) {
+                            const field = el('label', 'm-field');
+                            field.appendChild(el('span', '', label));
+                            field.appendChild(el('input', '')).placeholder = label + ' de ' + name;
+                            frag.appendChild(field);
+                        });
+                    } else if (kind === 'table') {
+                        const table = el('table', 'm-table');
+                        const head = el('tr');
+                        ['Registro', 'Status', 'Data'].forEach(function (t) { head.appendChild(el('th', '', t)); });
+                        table.appendChild(head);
+                        const rows = [
+                            ['Cadastro inicial', 'Ativo', '02/12/2026'],
+                            ['Revisão de dados', 'Pendente', '05/12/2026'],
+                            ['Envio ao cliente', 'Concluído', '09/12/2026']
+                        ];
+                        rows.forEach(function (cols) {
+                            const row = el('tr');
+                            row.appendChild(el('td', '', cols[0] + ' · ' + name));
+                            row.appendChild(el('td', '', cols[1]));
+                            row.appendChild(el('td', '', cols[2]));
+                            table.appendChild(row);
+                        });
+                        frag.appendChild(table);
+                    } else if (kind === 'text') {
+                        const card = el('article', 'm-card');
+                        card.appendChild(el('h3', '', name));
+                        card.appendChild(el('p', '', 'Texto de exemplo para ' + name + '.'));
+                        frag.appendChild(card);
+                    } else if (kind === 'tiles') {
+                        const grid = el('div', 'm-tiles');
+                        ['Capa', 'Resumo', 'Anexos', 'Notas'].forEach(function (t) {
+                            const tile = el('div', 'm-tile');
+                            tile.appendChild(el('h3', '', t));
+                            tile.appendChild(el('p', '', name));
+                            grid.appendChild(tile);
+                        });
+                        frag.appendChild(grid);
+                    } else {
+                        [
+                            ['Ativos', [['description', 'Registro principal'], ['table_chart', 'Registro secundário']]],
+                            ['Arquivados', [['folder', 'Registro arquivado'], ['folder', 'Registro antigo']]]
+                        ].forEach(function (group) {
+                        const wrap = el('section', 'm-group');
+                        wrap.appendChild(el('h4', 'm-sub-section', group[0]));
+                        const rows = el('div', 'm-rows');
+                        group[1].forEach(function (item) {
+                            const row = el('article', 'm-row');
+                            row.setAttribute('role', 'button');
+                            row.tabIndex = 0;
+                            const icon = el('span', 'material-symbols-outlined m-row-icon', item[0]);
+                            const text = el('div', 'm-row-text');
+                            text.appendChild(el('h3', 'm-row-title', item[1]));
+                            text.appendChild(el('p', 'm-row-desc', name));
+                            const actions = el('span', 'm-row-actions');
+                            ['edit', 'content_copy', 'delete'].forEach(function (a) {
+                                actions.appendChild(el('span', 'material-symbols-outlined', a));
+                            });
+                            row.appendChild(icon);
+                            row.appendChild(text);
+                            row.appendChild(actions);
+                            rows.appendChild(row);
+                        });
+                        wrap.appendChild(rows);
+                        frag.appendChild(wrap);
+                        });
+                    }
+                    return frag;
+                }
+
+                // Detalhes no segundo painel (Documento) e nas Propriedades
+                function showDetail(title, text) {
+                    setDocEmpty(false);
+                    docEmpty.hidden = true;
+                    docContent.hidden = false;
+                    docTitle.textContent = title;
+                    docText.textContent = text;
+                    propsTitle.textContent = title;
+                    propsText.textContent = text;
+                }
+
+                const MONTHS = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+                    'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+
+                // Calendário do mês: cada evento abre seus detalhes no segundo painel
+                function buildCalendar(year, monthIndex) {
+                    const wrap = el('div', 'm-cal');
+                    wrap.appendChild(el('h3', 'm-cal-title', MONTHS[monthIndex] + ' ' + year));
+                    const grid = el('div', 'm-cal-grid');
+                    ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].forEach(function (d) {
+                        grid.appendChild(el('div', 'm-cal-wd', d));
+                    });
+                    const offset = new Date(year, monthIndex, 1).getDay();
+                    const days = new Date(year, monthIndex + 1, 0).getDate();
+                    const prevDays = new Date(year, monthIndex, 0).getDate();
+                    // Dias do mês anterior (apagados) preenchem o início da grade
+                    for (let i = offset - 1; i >= 0; i--) {
+                        const out = el('div', 'm-cal-day m-cal-out');
+                        out.appendChild(el('span', 'm-cal-num', String(prevDays - i)));
+                        grid.appendChild(out);
+                    }
+                    for (let d = 1; d <= days; d++) {
+                        const cell = el('div', 'm-cal-day');
+                        cell.appendChild(el('span', 'm-cal-num', String(d)));
+                        const events = [];
+                        if (d % 4 === 1) events.push({ title: 'Reunião de equipe', time: '09:00' });
+                        if (d % 6 === 0) events.push({ title: 'Entrega', time: '14:00' });
+                        events.forEach(function (ev) {
+                            const chip = el('button', 'm-cal-event', ev.title);
+                            chip.type = 'button';
+                            chip.addEventListener('click', function () {
+                                wrap.querySelectorAll('.m-cal-event').forEach(function (c) {
+                                    c.classList.toggle('is-selected', c === chip);
+                                });
+                                const date = d + ' de ' + MONTHS[monthIndex] + ' de ' + year;
+                                showDetail(ev.title, date + ', às ' + ev.time + '. Detalhes do evento.');
+                            });
+                            cell.appendChild(chip);
+                        });
+                        grid.appendChild(cell);
+                    }
+                    // Dias do mês seguinte completam as 6 semanas (42 células), ocupando toda a seção
+                    let next = 1;
+                    while (grid.children.length < 49) {
+                        const out = el('div', 'm-cal-day m-cal-out');
+                        out.appendChild(el('span', 'm-cal-num', String(next++)));
+                        grid.appendChild(out);
+                    }
+                    wrap.appendChild(grid);
+                    return wrap;
+                }
+
+                function openSubScreen(name, view, month) {
+                    const lista = document.querySelector('#m-pane-1 > main');
+                    document.querySelector('#m-pane-1 .m-title').textContent = name;
+                    lista.textContent = '';
+                    renderShortcuts(view === 'calendar' ? 'calendar' : 'cards');
+                    if (view === 'calendar' && month) {
+                        const parts = month.split('-').map(Number);
+                        lista.appendChild(buildCalendar(parts[0], parts[1] - 1));
+                    } else {
+                        lista.appendChild(buildKind('cards', name));
+                    }
+                    clearSelection();
+                }
+
+                subMenu.addEventListener('click', function (e) {
+                    const item = e.target.closest('.m-sub-item');
+                    if (!item) return;
+                    subMenu.querySelectorAll('.m-sub-item').forEach(function (i) {
+                        i.classList.toggle('is-selected', i === item);
+                    });
+                    pinnedBtn = document.querySelector('#m-nav [data-menu="' + currentMenu + '"]');
+                    setNavActive(pinnedBtn);
+                    applyPanels(Number(item.dataset.panels));
+                    openSubScreen(item.textContent.trim(), item.dataset.view, item.dataset.month);
+                });
+
+                // Alterna a nav entre expandida (ícone + rótulo ao lado) e compacta (rótulo abaixo)
+                const nav = document.getElementById('m-nav');
+                const navToggle = document.getElementById('m-nav-toggle');
+                navToggle.addEventListener('click', function () {
+                    const compact = nav.dataset.compact !== 'true';
+                    nav.dataset.compact = String(compact);
+                    document.body.dataset.nav = compact ? 'compact' : 'expanded';
+                    navToggle.setAttribute('aria-expanded', String(!compact));
+                    navToggle.title = compact ? 'Expandir barra' : 'Recolher barra';
+                    document.getElementById('m-nav-toggle-icon').textContent = compact ? 'menu' : 'menu_open';
+                });
+
+                // Troca de modo pela nav
+                document.querySelectorAll('#m-nav button[data-layout]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        section.dataset.layout = btn.dataset.layout;
+                        section.dataset.third = 'closed';
+                        currentLayout = btn.dataset.layout;
+                        pinnedBtn = null;
+                        closeSub();
+                        setNavActive(btn);
+                        reclamp();
+                    });
+                });
+
+                window.addEventListener('resize', reclamp);
+            })();
+        </script>
     </body>
 </html>
