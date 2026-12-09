@@ -12,6 +12,38 @@
             /* Cor única de todas as bordas e linhas: altere aqui */
             :root {
                 --line-color: #ccc;
+
+                /* Backgrounds: altere aqui para trocar as cores de superfícies e estados */
+                --bg-surface: #ffffff;          /* modais e superfícies de destaque */
+                --bg-hover: #0000001a;          /* hover em botões, linhas e itens */
+                --bg-hover-soft: #0000000d;     /* hover suave (listas e cards) */
+                --bg-hover-faint: #0000000a;    /* hover mínimo (barra de navegação) */
+                --bg-pressed: #e0e0e0;          /* item ativo/pressionado */
+                --bg-selected: #d3e3fd;         /* seleção e item ativo da navegação */
+                --bg-selected-strong: #a8c7fa;  /* seleção de evento no calendário */
+                --bg-primary: #1f1f1f;          /* botão principal */
+                --bg-primary-hover: #3c3c3c;
+                --bg-danger: #b3261e;           /* botão de ação destrutiva/saída */
+                --bg-danger-hover: #95200f;
+                --bg-table-head: #f1f1f1;       /* cabeçalho da tabela */
+                --bg-empty-icon: #f1f3f4;       /* ícone de tela vazia */
+                --bg-bar-fill: #5f6368;         /* preenchimento de barras */
+                --bg-scrim: rgba(0, 0, 0, 0.32); /* fundo escurecido do modal */
+            }
+            /* Superfícies: página, painéis, cards, linhas e rodapés usam --bg-surface.
+               Fica antes das regras de estado, então hover e seleção continuam por cima. */
+            body,
+            .m-pane,
+            .m-nav,
+            .m-card,
+            .m-rows,
+            .m-row,
+            .m-kpi,
+            .m-dash-card,
+            .m-kanban-card,
+            .m-table-wrap,
+            .m-form-footer {
+                background-color: var(--bg-surface);
             }
             .material-symbols-outlined {
                 font-variation-settings:
@@ -57,7 +89,7 @@
             }
             .m-header-icon {
                 font-size: 24px;
-                background: #e0e0e0;
+                background: var(--bg-pressed);
                 border-radius: 8px;
                 padding: 4px;
             }
@@ -144,16 +176,16 @@
                 border-radius: 16px;
             }
             #m-nav[data-compact="true"] button:hover .m-nav-pill {
-                background: #0000001a;
+                background: var(--bg-hover);
             }
             #m-nav[data-compact="true"] button[aria-pressed="true"] .m-nav-pill {
-                background: #d3e3fd;
+                background: var(--bg-selected);
             }
             .m-nav button:hover {
-                background: #0000001a;
+                background: var(--bg-hover);
             }
             .m-nav button[aria-pressed="true"] {
-                background: #d3e3fd;
+                background: var(--bg-selected);
             }
             .m-main {
                 display: grid;
@@ -165,7 +197,7 @@
                     position: relative;
                     min-height: 0;
                     grid-template-rows: minmax(0, 1fr);
-                    grid-template-columns: var(--pane-1-w, 300px) 1fr var(--pane-3-w, 240px);
+                    grid-template-columns: var(--pane-1-w, minmax(260px, 1fr)) minmax(0, 1.2fr) var(--pane-3-w, minmax(220px, 0.8fr));
                     gap: 4px;
                     .m-pane {
                         display: grid;
@@ -196,7 +228,7 @@
             }
             /* Modo 2: Lista + Documento */
             #m-section[data-layout="2"] {
-                grid-template-columns: var(--pane-1-w, 300px) 1fr;
+                grid-template-columns: var(--pane-1-w, minmax(300px, 2fr)) minmax(0, 1fr);
             }
             #m-section[data-layout="2"] > #m-pane-3,
             #m-section[data-layout="2"] > #m-resizer-2 {
@@ -208,7 +240,7 @@
             }
             /* Modo 3: começa com Lista + Documento; o botão do Documento abre o terceiro painel */
             #m-section[data-layout="3"][data-third="closed"] {
-                grid-template-columns: var(--pane-1-w, 300px) 1fr;
+                grid-template-columns: var(--pane-1-w, minmax(300px, 2fr)) minmax(0, 1fr);
             }
             #m-section[data-layout="3"][data-third="closed"] > #m-pane-3,
             #m-section[data-layout="3"][data-third="closed"] > #m-resizer-2 {
@@ -299,7 +331,7 @@
                 font-size: 32px;
             }
             .m-profile:hover {
-                background: #0000001a;
+                background: var(--bg-hover);
             }
             .m-list {
                 display: flex;
@@ -318,10 +350,10 @@
                 cursor: pointer;
             }
             .m-card[role="button"]:hover {
-                background: #0000000d;
+                background: var(--bg-hover-soft);
             }
             .m-card.is-selected {
-                background: #e0e0e0;
+                background: var(--bg-pressed);
             }
             .m-card h3 {
                 font-size: 15px;
@@ -361,10 +393,10 @@
                 display: none;
             }
             .m-row:hover {
-                background: #0000000d;
+                background: var(--bg-hover-soft);
             }
             .m-row.is-selected {
-                background: #e0e0e0;
+                background: var(--bg-pressed);
             }
             .m-row-icon {
                 font-size: 24px;
@@ -452,7 +484,7 @@
                 border-radius: 12px;
             }
             .m-kanban-card.is-selected {
-                background: #e0e0e0;
+                background: var(--bg-pressed);
             }
             .m-kanban-card .m-action {
                 align-self: flex-start;
@@ -547,7 +579,7 @@
                 width: 100%;
                 border: solid 1px var(--line-color);
                 border-radius: 8px 8px 0 0;
-                background: #0000000d;
+                background: var(--bg-hover-soft);
             }
             .m-dash-bar-label {
                 font-size: 12px;
@@ -569,7 +601,7 @@
             }
             .m-dash-hbar-fill {
                 height: 100%;
-                background: #5f6368;
+                background: var(--bg-bar-fill);
             }
             .m-dash-hbar-value {
                 text-align: right;
@@ -687,7 +719,7 @@
                 overflow: hidden;
                 border: solid 1px var(--line-color);
                 border-radius: 16px;
-                background: transparent;
+                background: var(--bg-surface);
             }
             .m-gallery-item.is-selected {
                 border-color: #5f6368;
@@ -697,11 +729,11 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                background: #0000000d;
+                background: var(--bg-hover-soft);
                 border-bottom: solid 1px var(--line-color);
             }
             .m-gallery-item.is-selected .m-gallery-media {
-                background: #e0e0e0;
+                background: var(--bg-pressed);
             }
             .m-gallery-body {
                 display: flex;
@@ -740,9 +772,9 @@
             }
             .m-action {
                 margin-top: 8px;
-                padding: 8px 12px;
+                padding: 8px 16px;
                 border: solid 1px var(--line-color);
-                border-radius: 8px;
+                border-radius: 999px;
                 background: none;
                 color: inherit;
                 font: inherit;
@@ -750,7 +782,90 @@
                 cursor: pointer;
             }
             .m-action:hover {
-                background: #0000001a;
+                background: var(--bg-hover);
+            }
+            /* Rodapé do formulário: fica sempre no fim do primeiro painel; o conteúdo rola acima dele */
+            #m-pane-1:has(> .m-form-footer) {
+                grid-template-rows: 48px 1px minmax(0, 1fr) auto;
+            }
+            #m-pane-1 > main:has(.m-field) {
+                overflow-y: auto;
+            }
+            .m-form-footer {
+                display: flex;
+                justify-content: flex-end;
+                gap: 8px;
+                padding: 12px;
+                border-top: solid 1px var(--line-color);
+            }
+            .m-form-footer .m-action {
+                margin-top: 0;
+            }
+            .m-form-footer .m-action-primary {
+                background: var(--bg-primary);
+                border-color: #1f1f1f;
+                color: #ffffff;
+            }
+            .m-form-footer .m-action-primary:hover {
+                background: var(--bg-primary-hover);
+            }
+            /* Modal de confirmação ao sair de um cadastro com alterações */
+            .m-scrim {
+                position: fixed;
+                inset: 0;
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: var(--bg-scrim);
+            }
+            .m-scrim[hidden] {
+                display: none;
+            }
+            .m-modal {
+                width: min(400px, calc(100vw - 32px));
+                padding: 24px;
+                border-radius: 16px;
+                background: var(--bg-surface);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+                color: #1f1f1f;
+            }
+            .m-modal h3 {
+                margin: 0 0 8px;
+                font-size: 18px;
+                font-weight: 500;
+            }
+            .m-modal p {
+                margin: 0 0 20px;
+                font-size: 14px;
+                color: #5f6368;
+            }
+            .m-modal-actions {
+                display: flex;
+                justify-content: flex-end;
+                gap: 8px;
+            }
+            .m-modal .m-action {
+                margin-top: 0;
+                background: var(--bg-surface);
+            }
+            .m-modal .m-action-danger {
+                background: var(--bg-danger);
+                border-color: #b3261e;
+                color: #ffffff;
+            }
+            .m-modal .m-action-danger:hover {
+                background: var(--bg-danger-hover);
+            }
+            /* Cards de teste: rodapé do editor no 2º painel e barra com o botão Novo card */
+            .m-form-footer[hidden] {
+                display: none;
+            }
+            #m-pane-2:has(> .m-form-footer:not([hidden])) {
+                grid-template-rows: 48px 1px minmax(0, 1fr) auto;
+            }
+            #m-pane-2 > main {
+                overflow-y: auto;
             }
             .m-empty {
                 flex: 1;
@@ -767,7 +882,7 @@
                 height: 96px;
                 margin-bottom: 12px;
                 border-radius: 50%;
-                background: #f1f3f4;
+                background: var(--bg-empty-icon);
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -901,6 +1016,53 @@
                 color: #1f1f1f;
                 background: none;
             }
+            /* Filtros (segundo painel) */
+            .m-filter {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                padding: 4px;
+            }
+            .m-filter[hidden],
+            .m-close[hidden] {
+                display: none;
+            }
+            .m-select {
+                padding: 8px 10px;
+                border: solid 1px var(--line-color);
+                border-radius: 8px;
+                font: inherit;
+                font-size: 14px;
+                color: #1f1f1f;
+                background: none;
+            }
+            .m-filter-actions {
+                display: flex;
+                gap: 8px;
+            }
+            /* Busca inline no header da Lista quando o painel tem espaço; senão, a lupa expande o header */
+            #m-section #m-pane-1[data-inline="true"] .m-search {
+                display: flex;
+                order: 0;
+                width: auto;
+                flex: 0 1 220px;
+                min-width: 120px;
+                height: 32px;
+                margin-left: auto;
+            }
+            #m-section #m-pane-1[data-inline="true"] #m-search-toggle {
+                display: none;
+            }
+            #m-section #m-pane-1[data-inline="true"] > header .m-title {
+                flex: 1 1 auto;
+                min-width: 0;
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+            }
+            #m-filter-btn {
+                margin-left: 0;
+            }
             .m-table {
                 width: 100%;
                 border-collapse: collapse;
@@ -915,6 +1077,73 @@
             .m-table th {
                 color: #5f6368;
                 font-weight: 500;
+                background: var(--bg-table-head);
+            }
+            /* Tabela dentro de um contorno; última linha sem divisor */
+            .m-table-wrap {
+                border: solid 1px var(--line-color);
+                border-radius: 16px;
+                overflow: hidden;
+            }
+            .m-table tr {
+                height: 48px;
+            }
+            .m-table th,
+            .m-table td {
+                padding: 0 12px;
+                border-right: solid 1px var(--line-color);
+            }
+            .m-table th:last-child,
+            .m-table td:last-child {
+                border-right: none;
+            }
+            .m-table tr:last-child td {
+                border-bottom: none;
+            }
+            .m-table .m-table-check {
+                width: 48px;
+                padding: 0;
+                text-align: center;
+            }
+            /* Ícone e texto do título alinhados ao centro vertical da célula */
+            .m-table th,
+            .m-table td {
+                vertical-align: middle;
+            }
+            .m-th-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 16px;
+                height: 16px;
+                font-size: 16px;
+                line-height: 16px;
+                color: #5f6368;
+                vertical-align: middle;
+                margin-right: 6px;
+            }
+            .m-th-text {
+                display: inline-block;
+                line-height: 16px;
+                vertical-align: middle;
+            }
+            .m-check {
+                display: block;
+                margin: 0 auto;
+            }
+            /* Marcação por ícone (check_box / check_box_outline_blank) */
+            .m-check {
+                font-size: 22px;
+                line-height: 1;
+                color: #5f6368;
+                background: none;
+                border: none;
+                padding: 0;
+                cursor: pointer;
+            }
+            .m-check[aria-pressed="true"] {
+                color: #1f1f1f;
+                font-variation-settings: 'FILL' 1;
             }
             .m-list > * {
                 flex-shrink: 0;
@@ -1012,7 +1241,7 @@
             }
             .m-cal-event {
                 border: none;
-                background: #d3e3fd;
+                background: var(--bg-selected);
                 border-radius: 4px;
                 padding: 2px 4px;
                 font: inherit;
@@ -1030,7 +1259,7 @@
                 box-sizing: border-box;
             }
             .m-cal-event.is-selected {
-                background: #a8c7fa;
+                background: var(--bg-selected-strong);
             }
             /* Nada do calendário pode vazar do painel */
             .m-cal,
@@ -1052,7 +1281,7 @@
                 opacity: 0.4;
             }
             .m-cal-day.m-cal-out {
-                background: #0000000a;
+                background: var(--bg-hover-faint);
             }
             /* Sub itens com o mesmo estilo dos itens da nav */
             .m-submenu .m-sub-item {
@@ -1071,10 +1300,10 @@
                 cursor: pointer;
             }
             .m-submenu .m-sub-item:hover {
-                background: #0000001a;
+                background: var(--bg-hover);
             }
             .m-submenu .m-sub-item.is-selected {
-                background: #d3e3fd;
+                background: var(--bg-selected);
             }
             .m-use {
                 padding: 4px 14px;
@@ -1088,7 +1317,7 @@
                 flex-shrink: 0;
             }
             .m-use:hover {
-                background: #0000001a;
+                background: var(--bg-hover);
             }
             /* Busca no header da Lista: o header cresce para mostrar a barra */
             .m-search {
@@ -1139,10 +1368,10 @@
                 justify-content: center;
             }
             .m-close:hover {
-                background: #0000001a;
+                background: var(--bg-hover);
             }
             #m-search-toggle[aria-expanded="true"] {
-                background: #d3e3fd;
+                background: var(--bg-selected);
             }
             .m-resizer {
                 position: absolute;
@@ -1207,6 +1436,7 @@
                             <span class="material-symbols-outlined">search</span>
                             <input id="m-search-input" type="search" placeholder="Buscar na lista" aria-label="Buscar na lista">
                         </label>
+                        <button id="m-filter-btn" class="m-close" type="button" aria-label="Filtros" title="Filtros" hidden><span class="material-symbols-outlined">filter_list</span></button>
                     </header>
 
                     <span class="divider"></span>
@@ -1228,7 +1458,10 @@
                             <p id="m-doc-text"></p>
                             <button id="m-open-props" class="m-action" type="button">Abrir propriedades</button>
                         </article>
+                        <div id="m-filter-panel" class="m-filter" hidden></div>
+                        <div id="m-card-editor" class="m-filter" hidden></div>
                     </main>
+                    <footer id="m-card-footer" class="m-form-footer" hidden><button id="m-card-save" class="m-action m-action-primary" type="button">Salvar</button></footer>
                 </div>
                 <div id="m-resizer-2" class="m-resizer" role="separator" aria-orientation="vertical" title="Arraste para redimensionar (duplo clique reseta)"></div>
                 <div id="m-pane-3" class="m-pane">
@@ -1248,6 +1481,16 @@
             <span class="m-version">v1.0.0</span>
             <div id="m-shortcuts" class="m-shortcuts"></div>
         </footer>
+        <div id="m-leave" class="m-scrim" hidden>
+            <div class="m-modal" role="dialog" aria-modal="true" aria-labelledby="m-leave-title">
+                <h3 id="m-leave-title">Sair sem salvar?</h3>
+                <p>As alterações feitas neste cadastro ainda não foram salvas.</p>
+                <div class="m-modal-actions">
+                    <button id="m-leave-stay" class="m-action" type="button">Continuar editando</button>
+                    <button id="m-leave-go" class="m-action m-action-danger" type="button">Sair sem salvar</button>
+                </div>
+            </div>
+        </div>
         <script>
             (function () {
                 const section = document.getElementById('m-section');
@@ -1263,8 +1506,6 @@
                 const propsBody = document.querySelector('#m-pane-3 > main');
                 const MIN = 120;
                 const GAP = 4;
-                const DEFAULT_P1 = 300;
-                const DEFAULT_P3 = 240;
 
                 function layout() {
                     return section.dataset.layout;
@@ -1281,7 +1522,7 @@
 
                 function setP1(px) {
                     const W = section.clientWidth;
-                    const p3 = thirdOpen() ? currentVar('--pane-3-w', DEFAULT_P3) : 0;
+                    const p3 = thirdOpen() ? pane3.offsetWidth : 0;
                     const gaps = thirdOpen() ? 2 * GAP : GAP;
                     const max = W - gaps - p3 - MIN;
                     const v = Math.max(MIN, Math.min(px, max));
@@ -1290,15 +1531,16 @@
 
                 function setP3(px) {
                     const W = section.clientWidth;
-                    const p1 = currentVar('--pane-1-w', DEFAULT_P1);
+                    const p1 = pane1.offsetWidth;
                     const max = W - 2 * GAP - p1 - MIN;
                     const v = Math.max(MIN, Math.min(px, max));
                     section.style.setProperty('--pane-3-w', v + 'px');
                 }
 
+                // Sem largura salva, o painel usa a medida atual (a proporção vem do CSS: 1fr / 1fr / 1.2fr / 0.8fr)
                 function reclamp() {
-                    if (layout() !== '1') setP1(currentVar('--pane-1-w', DEFAULT_P1));
-                    if (thirdOpen()) setP3(currentVar('--pane-3-w', DEFAULT_P3));
+                    if (layout() !== '1') setP1(currentVar('--pane-1-w', pane1.offsetWidth));
+                    if (thirdOpen()) setP3(currentVar('--pane-3-w', pane3.offsetWidth));
                 }
 
                 function startDrag(handle, getStart, onMove) {
@@ -1393,6 +1635,15 @@
                 // Delegação: os cards podem ser recriados ao abrir uma sub tela
                 const pane1Root = document.getElementById('m-pane-1');
                 pane1Root.addEventListener('click', function (e) {
+                    const crudRow = e.target.closest('.m-row[data-crud]');
+                    if (crudRow) {
+                        openCardEditor(Number(crudRow.dataset.crud));
+                        return;
+                    }
+                    if (e.target.closest('.m-crud-new')) {
+                        openCardEditor(null);
+                        return;
+                    }
                     const card = e.target.closest('.m-row[role="button"]');
                     if (card) {
                         selectItem(card);
@@ -1402,6 +1653,12 @@
                     if (openBtn) openDetailFrom(openBtn.closest('.m-detail-item'));
                 });
                 pane1Root.addEventListener('keydown', function (e) {
+                    const crudRow = e.target.closest('.m-row[data-crud]');
+                    if (crudRow && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        openCardEditor(Number(crudRow.dataset.crud));
+                        return;
+                    }
                     const card = e.target.closest('.m-row[role="button"]');
                     if (card && (e.key === 'Enter' || e.key === ' ')) {
                         e.preventDefault();
@@ -1424,6 +1681,8 @@
                     docEmpty.hidden = false;
                     setDocEmpty(true);
                     renderPropsEmpty();
+                    hideFilters();
+                    hideCardEditor();
                 }
 
                 // Itens "sob demanda" (galeria e kanban): ao fechar o detalhe, volta para 1 painel
@@ -1445,6 +1704,8 @@
                 document.getElementById('m-close-props').addEventListener('click', function () {
                     section.dataset.third = 'closed';
                     section.dataset.layout = layoutBeforeProps;
+                    section.style.removeProperty('--pane-1-w');
+                    section.style.removeProperty('--pane-3-w');
                     reclamp();
                 });
 
@@ -1525,11 +1786,24 @@
                                     history: [['27/11, 11:45', 'Fatura reemitida ao cliente']] }
                             ] },
                             // Tabela: um painel só, sem detalhes
-                            { group: 'Atendimento', label: 'Clientes', panels: 1, view: 'table', columns: ['Cliente', 'Cidade', 'Status'], rows: [
-                                ['Padaria Sol', 'Curitiba', 'Ativo'],
-                                ['Mercado Norte', 'Londrina', 'Ativo'],
-                                ['Oficina Central', 'Maringá', 'Pendente'],
-                                ['Farmácia Vida', 'Ponta Grossa', 'Inativo']
+                            { group: 'Atendimento', label: 'Clientes', panels: 1, view: 'table', selectable: true, columns: ['Cliente', 'Cidade', 'Contato', 'Plano', 'Status'], icons: ['business', 'location_on', 'person', 'workspace_premium', 'flag'],
+                                filters: [
+                                    { label: 'Cidade', column: 'Cidade', options: ['Apucarana', 'Cascavel', 'Curitiba', 'Londrina', 'Maringá', 'Ponta Grossa'] },
+                                    { label: 'Plano', column: 'Plano', options: ['Básico', 'Empresarial', 'Premium'] },
+                                    { label: 'Status', column: 'Status', options: ['Ativo', 'Pendente', 'Inativo'] }
+                                ], rows: [
+                                ['Padaria Sol', 'Curitiba', 'Ana Lima', 'Premium', 'Ativo'],
+                                ['Mercado Norte', 'Londrina', 'Carlos Souza', 'Empresarial', 'Ativo'],
+                                ['Oficina Central', 'Maringá', 'Juliana Reis', 'Básico', 'Pendente'],
+                                ['Farmácia Vida', 'Ponta Grossa', 'Marcos Alves', 'Básico', 'Inativo'],
+                                ['Restaurante Bela Vista', 'Curitiba', 'Patrícia Lopes', 'Premium', 'Ativo'],
+                                ['Auto Peças Rápido', 'Cascavel', 'Rafael Dias', 'Empresarial', 'Ativo'],
+                                ['Lanchonete Estrela', 'Londrina', 'Fernanda Melo', 'Básico', 'Ativo'],
+                                ['Mercearia do Bairro', 'Apucarana', 'Lucas Ferreira', 'Básico', 'Pendente'],
+                                ['Clínica Saúde+', 'Maringá', 'Beatriz Nunes', 'Premium', 'Ativo'],
+                                ['Papelaria Mundo', 'Ponta Grossa', 'Thiago Rocha', 'Básico', 'Inativo'],
+                                ['Construtora Alfa', 'Cascavel', 'Helena Costa', 'Empresarial', 'Ativo'],
+                                ['Pet Shop Amigo', 'Curitiba', 'Gustavo Pinto', 'Básico', 'Ativo']
                             ] },
                             // Kanban: 1 painel; o detalhe abre só pelo botão "Ver detalhes" de cada card
                             { group: 'Tarefas', label: 'Quadro de tarefas', panels: 1, onDemand: true, view: 'kanban', columns: [
@@ -1569,6 +1843,14 @@
                                 { title: 'Cabo solar 6 mm', desc: 'Estoque: 120 m · R$ 9,80/m', props: [['Categoria', 'Cabos'], ['Estoque', '120 m'], ['Preço', 'R$ 9,80/m'], ['Fornecedor', 'Solar Brasil']] },
                                 { title: 'Suporte para telhado', desc: 'Estoque: 27 · R$ 84,50', props: [['Categoria', 'Fixação'], ['Estoque', '27 un.'], ['Preço', 'R$ 84,50'], ['Fornecedor', 'Metal Forte']] }
                             ] },
+                            // Cards de teste: lista com busca; criar e editar no 2º painel
+                            { group: 'Testes', label: 'Cards de teste', panels: 2, view: 'crud', records: [
+                                { id: 1, group: 'Em aberto', icon: 'storefront', title: 'Padaria Sol Ltda', owner: 'Ana Lima', status: 'Em aberto', notes: 'Cliente novo, aguardando contrato.' },
+                                { id: 2, group: 'Em aberto', icon: 'store', title: 'Mercado Norte', owner: 'Bruno Alves', status: 'Em aberto', notes: 'Visita técnica agendada.' },
+                                { id: 3, group: 'Concluído', icon: 'build', title: 'Oficina Central', owner: 'Carla Dias', status: 'Concluído', notes: 'Cadastro completo.' },
+                                { id: 4, group: 'Concluído', icon: 'local_hospital', title: 'Clínica Vida', owner: 'Diego Souza', status: 'Concluído', notes: 'Dados validados.' },
+                                { id: 5, group: 'Em aberto', icon: 'shopping_bag', title: 'Loja Estrela', owner: 'Elisa Prado', status: 'Em aberto', notes: 'Falta documento de CNPJ.' }
+                            ].map(function (r) { r.desc = r.owner + ' · ' + r.status; return r; }) },
                             // Formulário: um painel só, com valores de exemplo
                             { group: 'Cadastros', label: 'Novo cliente', panels: 1, view: 'form', fields: [
                                 ['Razão social', 'Padaria Sol Ltda'],
@@ -1596,7 +1878,7 @@
                                 { heading: 'Próximos passos', text: 'Revisar os contratos com vencimento em janeiro e ampliar a equipe de instalação.' }
                             ] },
                             // Tabela de desempenho: um painel, sem detalhes
-                            { group: 'Equipes', label: 'Desempenho por equipe', panels: 1, view: 'table', columns: ['Equipe', 'Chamados', 'Tempo médio', 'Satisfação'], rows: [
+                            { group: 'Equipes', label: 'Desempenho por equipe', panels: 1, view: 'table', columns: ['Equipe', 'Chamados', 'Tempo médio', 'Satisfação'], icons: ['groups', 'confirmation_number', 'schedule', 'sentiment_satisfied'], rows: [
                                 ['Equipe 1', '12', '1h 40min', '4,8'],
                                 ['Equipe 2', '15', '2h 05min', '4,6'],
                                 ['Equipe 3', '10', '2h 50min', '4,4']
@@ -1624,6 +1906,7 @@
                 // Subitem marcado de cada menu: continua marcado ao passar o mouse em outro menu
                 const selectedSub = {};
                 let closeTimer = null;
+                let hoverTimer = null;
 
                 function setNavActive(btn) {
                     document.querySelectorAll('#m-nav button').forEach(function (b) {
@@ -1651,6 +1934,9 @@
                 function applyPanels(n) {
                     section.dataset.layout = String(n);
                     section.dataset.third = 'closed';
+                    // Cada troca de layout volta às proporções padrão (o arraste manual continua valendo até trocar)
+                    section.style.removeProperty('--pane-1-w');
+                    section.style.removeProperty('--pane-3-w');
                     reclamp();
                 }
 
@@ -1749,9 +2035,17 @@
                     btn.addEventListener('mouseenter', function (e) {
                         const p = { x: e.clientX, y: e.clientY };
                         if (btn.dataset.menu !== currentMenu && inSafeTriangle(p)) return;
-                        openSub(btn);
+                        // Com um submenu já aberto, a troca é imediata
+                        if (mainEl.dataset.sub === 'open') {
+                            openSub(btn);
+                            return;
+                        }
+                        // Fechado: só abre se o mouse ficar sobre o item; passar rápido não abre
+                        clearTimeout(hoverTimer);
+                        hoverTimer = setTimeout(function () { openSub(btn); }, 250);
                     });
                     btn.addEventListener('mouseleave', function (e) {
+                        clearTimeout(hoverTimer);
                         if (mainEl.dataset.sub === 'open') {
                             safe = { ax: e.clientX, ay: e.clientY, until: Date.now() + 1000 };
                         }
@@ -1836,18 +2130,45 @@
                     return frag;
                 }
 
-                // Tabela: um painel, sem detalhes
+                // Valores de cada linha da tabela (usados pelos filtros)
+                const rowData = new WeakMap();
+
+                // Tabela: um painel, sem detalhes; cfg.selectable adiciona uma coluna de ícones de marcação por linha
+                // (o cabeçalho dessa coluna fica em branco)
                 function buildTable(cfg) {
+                    const wrap = el('div', 'm-table-wrap');
                     const table = el('table', 'm-table');
                     const head = el('tr');
-                    cfg.columns.forEach(function (c) { head.appendChild(el('th', '', c)); });
+                    if (cfg.selectable) head.appendChild(el('th', 'm-table-check'));
+                    cfg.columns.forEach(function (c, i) {
+                        const th = el('th', '');
+                        if (cfg.icons && cfg.icons[i]) th.appendChild(el('span', 'material-symbols-outlined m-th-icon', cfg.icons[i]));
+                        th.appendChild(el('span', 'm-th-text', c));
+                        head.appendChild(th);
+                    });
                     table.appendChild(head);
                     cfg.rows.forEach(function (cols) {
                         const row = el('tr');
+                        if (cfg.selectable) {
+                            const td = el('td', 'm-table-check');
+                            const mark = el('button', 'm-check material-symbols-outlined', 'check_box_outline_blank');
+                            mark.type = 'button';
+                            mark.setAttribute('aria-pressed', 'false');
+                            mark.setAttribute('aria-label', 'Selecionar ' + cols[0]);
+                            mark.addEventListener('click', function () {
+                                const on = mark.getAttribute('aria-pressed') !== 'true';
+                                mark.setAttribute('aria-pressed', String(on));
+                                mark.textContent = on ? 'check_box' : 'check_box_outline_blank';
+                            });
+                            td.appendChild(mark);
+                            row.appendChild(td);
+                        }
                         cols.forEach(function (v) { row.appendChild(el('td', '', v)); });
+                        rowData.set(row, { values: cols, names: cfg.columns });
                         table.appendChild(row);
                     });
-                    return table;
+                    wrap.appendChild(table);
+                    return wrap;
                 }
 
                 // Formulário preenchido com dados de exemplo
@@ -1857,13 +2178,11 @@
                         const field = el('label', 'm-field');
                         field.appendChild(el('span', '', f[0]));
                         const input = el('input', '');
+                        input.defaultValue = f[1]; // valor salvo: se o campo sair daqui, há alterações não salvas
                         input.value = f[1];
                         field.appendChild(input);
                         frag.appendChild(field);
                     });
-                    const save = el('button', 'm-action', 'Salvar cadastro');
-                    save.type = 'button';
-                    frag.appendChild(save);
                     return frag;
                 }
 
@@ -2043,6 +2362,7 @@
 
                 // Detalhes no segundo painel (Documento); as propriedades vão para o terceiro
                 function showDetail(title, text, props, history) {
+                    hideFilters();
                     setDocEmpty(false);
                     docEmpty.hidden = true;
                     docContent.hidden = false;
@@ -2107,6 +2427,7 @@
                     const lista = document.querySelector('#m-pane-1 > main');
                     document.querySelector('#m-pane-1 .m-title').textContent = cfg.label;
                     lista.textContent = '';
+                    pane1El.querySelectorAll(':scope > .m-form-footer').forEach(function (n) { n.remove(); });
                     onDemand = !!cfg.onDemand;
                     const shortcutKey = { calendar: 'calendar', gallery: 'gallery', form: 'form', kanban: 'kanban' }[cfg.view] || 'cards';
                     renderShortcuts(cfg.shortcut || shortcutKey);
@@ -2115,6 +2436,7 @@
                         gallery: function () { return buildGallery(cfg); },
                         table: function () { return buildTable(cfg); },
                         form: function () { return buildForm(cfg); },
+                        crud: function () { crudCfg = cfg; return buildCrud(cfg); },
                         text: function () { return buildText(cfg); },
                         tiles: function () { return buildTiles(cfg); },
                         dashboard: function () { return buildDashboard(cfg); },
@@ -2123,7 +2445,28 @@
                     };
                     const build = builders[cfg.view] || function () { return buildCards(cfg); };
                     lista.appendChild(build());
+                    // Formulário: rodapé fixo no fim do painel, sempre visível, com o botão Salvar
+                    if (cfg.view === 'form' || cfg.view === 'crud') {
+                        const footer = el('div', 'm-form-footer');
+                        if (cfg.view === 'form') {
+                            const save = el('button', 'm-action m-action-primary', 'Salvar');
+                            save.type = 'button';
+                            save.addEventListener('click', function () {
+                                // Salvo: o valor atual vira o valor de referência, sem aviso ao sair
+                                pane1El.querySelectorAll('.m-field input').forEach(function (i) { i.defaultValue = i.value; });
+                            });
+                            footer.appendChild(save);
+                        } else {
+                            // Cards de teste: o botão Novo card fica no rodapé da lista
+                            const newBtn = el('button', 'm-action m-action-primary m-crud-new', 'Novo card');
+                            newBtn.type = 'button';
+                            footer.appendChild(newBtn);
+                        }
+                        pane1El.appendChild(footer);
+                    }
                     clearSelection();
+                    filterBtn.hidden = !cfg.filters;
+                    if (cfg.filters) buildFilterPanel(cfg.filters);
                 }
 
                 subMenu.addEventListener('click', function (e) {
@@ -2154,18 +2497,196 @@
                 // Troca de modo pela nav
                 document.querySelectorAll('#m-nav button[data-layout]').forEach(function (btn) {
                     btn.addEventListener('click', function () {
-                        section.dataset.layout = btn.dataset.layout;
-                        section.dataset.third = 'closed';
+                        applyPanels(Number(btn.dataset.layout)); // volta às proporções padrão
                         currentLayout = btn.dataset.layout;
                         pinnedBtn = null;
                         closeSub();
                         clearSubSelection();
                         setNavActive(btn);
-                        reclamp();
                     });
                 });
 
+                // Filtros: o botão do header da Lista abre o painel de filtros no 2º painel (só nas views com cfg.filters)
+                const filterBtn = document.getElementById('m-filter-btn');
+                const filterPanel = document.getElementById('m-filter-panel');
+                const doc2Icon = document.querySelector('#m-pane-2 > header .m-header-icon');
+                const doc2Title = document.querySelector('#m-pane-2 > header .m-title');
+
+                function hideFilters() {
+                    filterPanel.hidden = true;
+                    doc2Title.textContent = 'Documento';
+                    doc2Icon.textContent = 'description';
+                }
+
+                function buildFilterPanel(filters) {
+                    filterPanel.textContent = '';
+                    filters.forEach(function (f) {
+                        const field = el('label', 'm-field');
+                        field.appendChild(el('span', '', f.label));
+                        const sel = el('select', 'm-select');
+                        sel.dataset.column = f.column;
+                        const all = el('option', '', 'Todos');
+                        all.value = '';
+                        sel.appendChild(all);
+                        f.options.forEach(function (o) {
+                            const opt = el('option', '', o);
+                            opt.value = o;
+                            sel.appendChild(opt);
+                        });
+                        field.appendChild(sel);
+                        filterPanel.appendChild(field);
+                    });
+                    const actions = el('div', 'm-filter-actions');
+                    const apply = el('button', 'm-action', 'Aplicar');
+                    apply.type = 'button';
+                    apply.addEventListener('click', applyFilters);
+                    const clear = el('button', 'm-action', 'Limpar');
+                    clear.type = 'button';
+                    clear.addEventListener('click', function () {
+                        filterPanel.querySelectorAll('select').forEach(function (s) { s.value = ''; });
+                        applyFilters();
+                    });
+                    actions.appendChild(apply);
+                    actions.appendChild(clear);
+                    filterPanel.appendChild(actions);
+                }
+
+                // Esconde as linhas da tabela que não batem com os filtros escolhidos ("Todos" não filtra)
+                function applyFilters() {
+                    const table = document.querySelector('#m-pane-1 .m-table');
+                    if (!table) return;
+                    const wanted = Array.from(filterPanel.querySelectorAll('select'))
+                        .map(function (s) { return { col: s.dataset.column, val: s.value }; })
+                        .filter(function (f) { return f.val !== ''; });
+                    table.querySelectorAll('tr').forEach(function (row) {
+                        const d = rowData.get(row);
+                        if (!d) return;
+                        row.hidden = !wanted.every(function (f) {
+                            return d.values[d.names.indexOf(f.col)] === f.val;
+                        });
+                    });
+                }
+
+                function openFilters() {
+                    if (layout() === '1') applyPanels(2);
+                    onDemand = true; // o "Fechar" do 2º painel volta para 1 painel
+                    docEmpty.hidden = true;
+                    docContent.hidden = true;
+                    setDocEmpty(false);
+                    filterPanel.hidden = false;
+                    doc2Title.textContent = 'Filtros';
+                    doc2Icon.textContent = 'filter_list';
+                }
+                filterBtn.addEventListener('click', openFilters);
+
+                // Busca inline quando o painel 1 é largo o bastante; senão a lupa expande o header (padrão)
+                const SEARCH_INLINE_MIN = 340;
+                function fitSearch() {
+                    const inline = pane1El.clientWidth >= SEARCH_INLINE_MIN;
+                    if (inline && pane1El.dataset.search === 'open') {
+                        pane1El.dataset.search = 'closed';
+                        searchToggle.setAttribute('aria-expanded', 'false');
+                        document.getElementById('m-search-icon').textContent = 'search';
+                    }
+                    pane1El.dataset.inline = String(inline);
+                }
+                new ResizeObserver(fitSearch).observe(pane1El);
+                fitSearch();
+
                 // Início: painel de indicadores do dia (sem lista; nada aqui abre o 2º painel)
+                // Cards de teste: lista (com busca) e editor no 2º painel, com criação, edição e proteção de saída
+                const cardEditor = document.getElementById('m-card-editor');
+                const cardFooter = document.getElementById('m-card-footer');
+                const cardSave = document.getElementById('m-card-save');
+                const CARD_FIELDS = [['Título', 'title'], ['Responsável', 'owner'], ['Status', 'status'], ['Observações', 'notes']];
+                let crudCfg = null;
+                let crudNextId = 100;
+                let currentCardId = null; // null = novo card (ou nenhum aberto)
+
+                function buildCrud(cfg) {
+                    const frag = document.createDocumentFragment();
+                    const rows = groupedRows(cfg.records);
+                    rows.querySelectorAll('.m-row').forEach(function (row) {
+                        row.dataset.crud = String(itemData.get(row).id);
+                    });
+                    frag.appendChild(rows);
+                    return frag;
+                }
+
+                // Redesenha a lista de cards mantendo a busca e o card aberto destacado
+                function renderCrudList() {
+                    const lista = document.querySelector('#m-pane-1 > main');
+                    lista.textContent = '';
+                    lista.appendChild(buildCrud(crudCfg));
+                    filterList();
+                    document.querySelectorAll('#m-pane-1 .m-row').forEach(function (r) {
+                        r.classList.toggle('is-selected', currentCardId !== null && r.dataset.crud === String(currentCardId));
+                    });
+                }
+
+                function hideCardEditor() {
+                    currentCardId = null;
+                    cardEditor.hidden = true;
+                    cardFooter.hidden = true;
+                    cardEditor.textContent = '';
+                }
+
+                // id = null abre um card novo; senão abre o card salvo para edição
+                function openCardEditor(id) {
+                    const record = id === null ? null : crudCfg.records.find(function (r) { return r.id === id; });
+                    if (id !== null && !record) return;
+                    if (layout() === '1') applyPanels(2);
+                    currentCardId = id;
+                    docEmpty.hidden = true;
+                    docContent.hidden = true;
+                    filterPanel.hidden = true;
+                    setDocEmpty(false);
+                    doc2Icon.textContent = 'edit_note';
+                    doc2Title.textContent = record ? record.title : 'Novo card';
+                    cardEditor.textContent = '';
+                    CARD_FIELDS.forEach(function (f) {
+                        const field = el('label', 'm-field');
+                        field.appendChild(el('span', '', f[0]));
+                        const input = el('input', '');
+                        input.dataset.key = f[1];
+                        const v = record ? String(record[f[1]] || '') : '';
+                        input.defaultValue = v; // valor salvo: alterar e sair dispara o aviso
+                        input.value = v;
+                        field.appendChild(input);
+                        cardEditor.appendChild(field);
+                    });
+                    cardEditor.hidden = false;
+                    cardFooter.hidden = false;
+                    renderCrudList();
+                }
+
+                cardSave.addEventListener('click', function () {
+                    const values = {};
+                    cardEditor.querySelectorAll('input').forEach(function (i) {
+                        values[i.dataset.key] = i.value.trim();
+                        i.defaultValue = i.value; // salvo: não há mais alteração pendente
+                    });
+                    const data = {
+                        title: values.title || 'Sem título',
+                        owner: values.owner,
+                        status: values.status || 'Sem status',
+                        notes: values.notes
+                    };
+                    let rec;
+                    if (currentCardId === null) {
+                        rec = Object.assign({ id: crudNextId++, icon: 'description' }, data);
+                        crudCfg.records.push(rec);
+                        currentCardId = rec.id;
+                    } else {
+                        rec = crudCfg.records.find(function (r) { return r.id === currentCardId; });
+                        Object.assign(rec, data);
+                    }
+                    rec.group = rec.status;
+                    rec.desc = [rec.owner, rec.status].filter(Boolean).join(' · ');
+                    doc2Title.textContent = rec.title;
+                    renderCrudList();
+                });
+
                 const HOME = {
                     label: 'Início', view: 'dashboard', panels: 1, shortcut: 'default',
                     kpis: [
@@ -2210,6 +2731,56 @@
                 openSubScreen(HOME);
 
                 window.addEventListener('resize', reclamp);
+
+                // Proteção de saída: cadastro com alterações não salvas pede confirmação antes de trocar de tela
+                const leaveModal = document.getElementById('m-leave');
+                const leaveStay = document.getElementById('m-leave-stay');
+                const leaveGo = document.getElementById('m-leave-go');
+                let pendingLeave = null;
+                let bypassLeave = false;
+
+                function formHasChanges() {
+                    return Array.from(document.querySelectorAll('#m-section .m-field input'))
+                        .some(function (i) { return i.value !== i.defaultValue; });
+                }
+
+                function closeLeave() {
+                    leaveModal.hidden = true;
+                    pendingLeave = null;
+                }
+
+                function askLeave(action) {
+                    pendingLeave = action;
+                    leaveModal.hidden = false;
+                    leaveStay.focus();
+                }
+
+                leaveStay.addEventListener('click', closeLeave); // continuar editando
+                leaveGo.addEventListener('click', function () {  // sair sem salvar: executa o destino escolhido
+                    const action = pendingLeave;
+                    closeLeave();
+                    if (action) action();
+                });
+                leaveModal.addEventListener('click', function (e) {
+                    if (e.target === leaveModal) closeLeave();
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && !leaveModal.hidden) closeLeave();
+                });
+
+                // Captura os cliques que trocam de tela (itens do submenu, Início e modos de painel)
+                document.addEventListener('click', function (e) {
+                    if (bypassLeave) return;
+                    const target = e.target.closest('#m-home, #m-nav button[data-layout], .m-sub-item, #m-close-doc, .m-row[data-crud], .m-crud-new');
+                    if (!target || !formHasChanges()) return;
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    askLeave(function () {
+                        bypassLeave = true;
+                        target.click();
+                        bypassLeave = false;
+                    });
+                }, true);
             })();
         </script>
     </body>
