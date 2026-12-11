@@ -1,0 +1,121 @@
+/* View Dashboard (Início): KPIs, barras, distribuições e agenda do dia (somente leitura) */
+.m-dash {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 4px;
+}
+
+.m-dash-kpis {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.m-kpi-delta {
+    font-size: 12px;
+    color: #5f6368;
+}
+
+.m-dash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.m-dash-wide {
+    grid-column: 1 / -1;
+}
+
+.m-dash-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border: solid 1px var(--line-color);
+    border-radius: 16px;
+}
+
+.m-dash-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f1f1f;
+}
+
+.m-dash-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 150px;
+}
+
+.m-dash-bar {
+    flex: 1;
+    height: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+}
+
+.m-dash-bar-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f1f1f;
+}
+
+.m-dash-bar-fill {
+    width: 100%;
+    border: solid 1px var(--line-color);
+    border-radius: 8px 8px 0 0;
+    background: var(--bg-hover-soft);
+}
+
+.m-dash-bar-label {
+    font-size: 12px;
+    color: #5f6368;
+}
+
+.m-dash-hbar {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #1f1f1f;
+}
+
+.m-dash-hbar-track {
+    height: 10px;
+    border: solid 1px var(--line-color);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.m-dash-hbar-fill {
+    height: 100%;
+    background: var(--bg-bar-fill);
+}
+
+.m-dash-hbar-value {
+    text-align: right;
+    font-weight: 600;
+}
+
+.m-dash-agenda-item {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 8px;
+    font-size: 13px;
+    color: #1f1f1f;
+}
+
+.m-dash-agenda-time {
+    font-weight: 600;
+}
+
+.m-dash-note {
+    font-size: 12px;
+    color: #5f6368;
+    padding: 0 4px;
+}

@@ -1,0 +1,126 @@
+/* View Calendário do mês (sub tela da Agenda): as células são o próprio painel, separadas só por linhas finas */
+#m-pane-1 > main:has(.m-cal) {
+    padding: 0;
+    overflow: hidden;
+}
+
+.m-cal {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.m-list > .m-cal {
+    flex-shrink: 1;
+}
+
+.m-cal-title {
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-bottom: solid 1px var(--line-color);
+}
+
+.m-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: auto repeat(6, minmax(0, 1fr));
+    gap: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.m-cal-wd {
+    text-align: center;
+    font-size: 11px;
+    color: #5f6368;
+    padding: 6px 0;
+    border-bottom: solid 1px var(--line-color);
+}
+
+.m-cal-blank,
+.m-cal-day {
+    min-height: 0;
+    overflow: hidden;
+    border-right: solid 1px var(--line-color);
+    border-bottom: solid 1px var(--line-color);
+}
+
+.m-cal-blank:nth-child(7n),
+.m-cal-day:nth-child(7n) {
+    border-right: none;
+}
+
+/* Última semana: sem borda inferior, a borda do painel já fecha a grade (evita a linha de 2px) */
+.m-cal-grid > .m-cal-day:nth-last-child(-n+7),
+.m-cal-grid > .m-cal-blank:nth-last-child(-n+7) {
+    border-bottom: none;
+}
+
+.m-cal-day {
+    border-radius: 0;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.m-cal-num {
+    font-size: 12px;
+    color: #1f1f1f;
+}
+
+.m-cal-event {
+    border: none;
+    background: var(--bg-selected);
+    border-radius: 4px;
+    padding: 2px 4px;
+    font: inherit;
+    font-size: 10px;
+    text-align: left;
+    color: #1f1f1f;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.m-cal-event {
+    display: block;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.m-cal-event.is-selected {
+    background: var(--bg-selected-strong);
+}
+
+/* Nada do calendário pode vazar do painel */
+.m-cal,
+.m-cal-grid,
+.m-cal-grid > *,
+.m-cal-title {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.m-cal-title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.m-cal-day {
+    overflow: hidden;
+}
+
+.m-cal-day.m-cal-out .m-cal-num {
+    opacity: 0.4;
+}
+
+.m-cal-day.m-cal-out {
+    background: var(--bg-hover-faint);
+}

@@ -1,0 +1,27 @@
+/* View Documento de texto: título e seções */
+.m-doc {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 4px;
+}
+
+.m-doc-heading {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f1f1f;
+    margin-bottom: 4px;
+}
+
+.m-doc-sub {
+    font-size: 13px;
+    font-weight: 600;
+    color: #5f6368;
+    margin-top: 8px;
+}
+
+.m-doc-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1f1f1f;
+}

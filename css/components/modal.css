@@ -1,0 +1,56 @@
+/* Modal de confirmação ao sair de um cadastro com alterações não salvas */
+.m-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-scrim);
+}
+
+.m-scrim[hidden] {
+    display: none;
+}
+
+.m-modal {
+    width: min(400px, calc(100vw - 32px));
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--bg-surface);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    color: #1f1f1f;
+}
+
+.m-modal h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.m-modal p {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: #5f6368;
+}
+
+.m-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.m-modal .m-action {
+    margin-top: 0;
+    background: var(--bg-surface);
+}
+
+.m-modal .m-action-danger {
+    background: var(--bg-danger);
+    border-color: #b3261e;
+    color: #ffffff;
+}
+
+.m-modal .m-action-danger:hover {
+    background: var(--bg-danger-hover);
+}

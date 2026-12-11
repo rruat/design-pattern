@@ -1,0 +1,84 @@
+/* View Kanban: colunas com rolagem horizontal; cards são selecionáveis */
+.m-kanban {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.m-kanban-col {
+    flex: 0 0 340px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 0 12px;
+}
+
+.m-kanban-col:first-child {
+    padding-left: 0;
+}
+
+.m-kanban-col:last-child {
+    padding-right: 0;
+}
+
+/* Divisor vertical entre colunas */
+.m-kanban-col + .m-kanban-col {
+    border-left: solid 1px var(--line-color);
+}
+
+.m-kanban-head {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #5f6368;
+    text-transform: uppercase;
+    padding: 0 4px;
+}
+
+.m-kanban-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border: solid 1px var(--line-color);
+    border-radius: 12px;
+}
+
+.m-kanban-card.is-selected {
+    background: var(--bg-pressed);
+}
+
+.m-kanban-card .m-action {
+    align-self: flex-start;
+    margin-top: 6px;
+}
+
+.m-kanban-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f1f1f;
+}
+
+/* O quadro ocupa toda a altura do painel (do divisor até o rodapé); cada coluna rola os próprios cards */
+#m-pane-1 > main:has(.m-kanban) {
+    overflow: hidden;
+}
+
+.m-list > .m-kanban {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.m-kanban-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 2px;
+    overflow-y: auto;
+}

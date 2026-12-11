@@ -1,0 +1,105 @@
+/* Barra de navegação: itens com ícone (pílula) e rótulo; modo expandido e compacto */
+.m-nav {
+    grid-area: m-nav;
+    border: solid 1px var(--line-color);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px;
+}
+
+.m-nav button {
+    width: 100%;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    text-align: left;
+}
+
+.m-nav-pill {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.m-nav-label {
+    font-size: 14px;
+    color: #3c4043;
+    white-space: nowrap;
+}
+
+.m-nav .m-nav-toggle {
+    width: 72px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    align-self: flex-start;
+    border-radius: 20px;
+    flex-shrink: 0;
+}
+
+/* Nav compacta: ícone com rótulo embaixo */
+body[data-nav="compact"] {
+    grid-template-columns: 88px 1fr;
+}
+
+#m-nav[data-compact="true"] button:not(.m-nav-toggle) {
+    width: 72px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 0;
+    text-align: center;
+    align-self: flex-start;
+}
+
+#m-nav[data-compact="true"] .m-nav-label {
+    font-size: 12px;
+}
+
+/* Compacta: o indicador de ativo fica só no ícone */
+#m-nav[data-compact="true"] button[aria-pressed="true"] {
+    background: none;
+}
+
+/* O hamburger (recolher) fica de fora desta regra, então também mostra o hover */
+#m-nav[data-compact="true"] button:not(.m-nav-toggle):hover {
+    background: none;
+}
+
+#m-nav[data-compact="true"] .m-nav-pill {
+    width: 56px;
+    height: 32px;
+    border-radius: 16px;
+}
+
+#m-nav[data-compact="true"] button:hover .m-nav-pill {
+    background: var(--bg-hover);
+}
+
+#m-nav[data-compact="true"] button[aria-pressed="true"] .m-nav-pill {
+    background: var(--bg-selected);
+}
+
+.m-nav button:hover {
+    background: var(--bg-hover);
+}
+
+.m-nav button[aria-pressed="true"] {
+    background: var(--bg-selected);
+}

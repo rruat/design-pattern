@@ -1,0 +1,51 @@
+/* View Indicadores (KPIs em blocos): também usada pelo dashboard do Início */
+.m-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.m-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    border: solid 1px var(--line-color);
+    border-radius: 16px;
+}
+
+.m-kpi-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #5f6368;
+}
+
+.m-kpi-value {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1f1f1f;
+}
+
+/* Grade simples de blocos */
+.m-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px;
+}
+
+.m-tile {
+    border: solid 1px var(--line-color);
+    border-radius: 12px;
+    padding: 12px;
+    min-height: 96px;
+}
+
+.m-tile h3 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.m-tile p {
+    font-size: 12px;
+    color: #5f6368;
+}

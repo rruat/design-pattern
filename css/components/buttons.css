@@ -1,0 +1,51 @@
+/* Botões: ação padrão em pílula, botão de uso e botão de fechar nos cabeçalhos */
+.m-action {
+    margin-top: 8px;
+    padding: 8px 16px;
+    border: solid 1px var(--line-color);
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.m-action:hover {
+    background: var(--bg-hover);
+}
+
+.m-use {
+    padding: 4px 14px;
+    border: solid 1px var(--line-color);
+    border-radius: 16px;
+    background: none;
+    color: #1f1f1f;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.m-use:hover {
+    background: var(--bg-hover);
+}
+
+/* Botão de fechar nos cabeçalhos dos painéis */
+.m-close {
+    margin-left: auto;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.m-close:hover {
+    background: var(--bg-hover);
+}

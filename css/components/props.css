@@ -1,0 +1,51 @@
+/* Terceiro painel (Propriedades): campos em bloco outlined e histórico em linha do tempo */
+.m-props-heading {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f1f1f;
+}
+
+.m-props {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    padding: 12px;
+    border: solid 1px var(--line-color);
+    border-radius: 16px;
+    font-size: 13px;
+}
+
+.m-props dt {
+    color: #5f6368;
+}
+
+.m-props dd {
+    text-align: right;
+    color: #1f1f1f;
+}
+
+.m-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 4px 0 0 6px;
+    padding-left: 14px;
+    list-style: none;
+    border-left: solid 1px var(--line-color);
+}
+
+.m-timeline-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.m-timeline-when {
+    font-size: 11px;
+    color: #5f6368;
+}
+
+.m-timeline-what {
+    font-size: 13px;
+    color: #1f1f1f;
+}

@@ -1,0 +1,64 @@
+/* Formulários: campos com rótulo e rodapé fixo com o botão Salvar (ou Novo card) */
+
+/* Rodapé do formulário: fica sempre no fim do primeiro painel; o conteúdo rola acima dele */
+#m-pane-1:has(> .m-form-footer) {
+    grid-template-rows: 48px 1px minmax(0, 1fr) auto;
+}
+
+#m-pane-1 > main:has(.m-field) {
+    overflow-y: auto;
+}
+
+.m-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px;
+    border-top: solid 1px var(--line-color);
+}
+
+.m-form-footer .m-action {
+    margin-top: 0;
+}
+
+.m-form-footer .m-action-primary {
+    background: var(--bg-primary);
+    border-color: #1f1f1f;
+    color: #ffffff;
+}
+
+.m-form-footer .m-action-primary:hover {
+    background: var(--bg-primary-hover);
+}
+
+/* Cards de teste: rodapé do editor no 2º painel e barra com o botão Novo card */
+.m-form-footer[hidden] {
+    display: none;
+}
+
+#m-pane-2:has(> .m-form-footer:not([hidden])) {
+    grid-template-rows: 48px 1px minmax(0, 1fr) auto;
+}
+
+#m-pane-2 > main {
+    overflow-y: auto;
+}
+
+/* Campo com rótulo acima e caixa de texto */
+.m-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: #5f6368;
+}
+
+.m-field input {
+    padding: 8px 10px;
+    border: solid 1px var(--line-color);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    color: #1f1f1f;
+    background: none;
+}

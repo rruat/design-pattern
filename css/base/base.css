@@ -1,0 +1,57 @@
+/* Base: página, superfícies, ícones, reset e grade geral (body) */
+
+/* Superfícies: página, painéis, cards, linhas e rodapés usam --bg-surface.
+   Fica antes das regras de estado, então hover e seleção continuam por cima. */
+body,
+.m-pane,
+.m-nav,
+.m-card,
+.m-rows,
+.m-row,
+.m-kpi,
+.m-dash-card,
+.m-kanban-card,
+.m-table-wrap,
+.m-form-footer {
+    background-color: var(--bg-surface);
+}
+
+.material-symbols-outlined {
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 200,
+        'GRAD' 200,
+        'opsz' 48
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Sem setas nas barras de rolagem */
+::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Google Sans Flex', sans-serif;
+    padding: 4px;
+    display: grid;
+    height: 100dvh;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: 48px minmax(0, 1fr) 48px;
+    gap: 0;
+    grid-template-areas:
+        'm-header m-header'
+        'm-nav m-main'
+        'm-footer m-footer'
+    ;
+}

@@ -1,0 +1,128 @@
+/* Lista (primeiro painel): contêiner, cards, linhas e grupos de itens */
+.m-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.m-card {
+    border: solid 1px var(--line-color);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.m-card[role="button"] {
+    cursor: pointer;
+}
+
+.m-card[role="button"]:hover {
+    background: var(--bg-hover-soft);
+}
+
+.m-card.is-selected {
+    background: var(--bg-pressed);
+}
+
+.m-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.m-card p {
+    font-size: 13px;
+    color: #5f6368;
+}
+
+/* Lista em linhas: um bloco com divisórias, como na referência */
+.m-rows {
+    border: solid 1px var(--line-color);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.m-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-top: solid 1px var(--line-color);
+    cursor: pointer;
+}
+
+.m-rows > .m-row:first-child {
+    border-top: none;
+}
+
+.m-row[hidden] {
+    display: none;
+}
+
+.m-row:hover {
+    background: var(--bg-hover-soft);
+}
+
+.m-row.is-selected {
+    background: var(--bg-pressed);
+}
+
+.m-row-icon {
+    font-size: 24px;
+    color: #5f6368;
+    flex-shrink: 0;
+}
+
+.m-row-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.m-row-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f1f1f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.m-row-desc {
+    font-size: 12px;
+    color: #5f6368;
+}
+
+.m-row-actions {
+    display: flex;
+    gap: 12px;
+    color: #5f6368;
+    opacity: 0;
+}
+
+.m-row-actions .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.m-row:hover .m-row-actions,
+.m-row.is-selected .m-row-actions {
+    opacity: 1;
+}
+
+/* Grupos de itens na lista: título do grupo + bloco de linhas */
+.m-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.m-group > .m-sub-section {
+    margin: 4px 4px 0;
+}
+
+.m-group[hidden] {
+    display: none;
+}

@@ -1,0 +1,100 @@
+/* Busca na lista e painel de filtros (segundo painel) */
+
+/* Filtros (segundo painel) */
+.m-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 4px;
+}
+
+.m-filter[hidden],
+.m-close[hidden] {
+    display: none;
+}
+
+.m-select {
+    padding: 8px 10px;
+    border: solid 1px var(--line-color);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    color: #1f1f1f;
+    background: none;
+}
+
+.m-filter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Busca inline no header da Lista quando o painel tem espaço; senão, a lupa expande o header */
+#m-section #m-pane-1[data-inline="true"] .m-search {
+    display: flex;
+    order: 0;
+    width: auto;
+    flex: 0 1 220px;
+    min-width: 120px;
+    height: 32px;
+    margin-left: auto;
+}
+
+#m-section #m-pane-1[data-inline="true"] #m-search-toggle {
+    display: none;
+}
+
+#m-section #m-pane-1[data-inline="true"] > header .m-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+#m-filter-btn {
+    margin-left: 0;
+}
+
+/* Busca no header da Lista: o header cresce para mostrar a barra */
+.m-search {
+    display: none;
+    order: 3;
+    width: 100%;
+    height: 40px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: solid 1px var(--line-color);
+    border-radius: 20px;
+    color: #5f6368;
+}
+
+.m-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    color: #1f1f1f;
+}
+
+#m-section #m-pane-1[data-search="open"] {
+    grid-template-rows: 96px 1px 1fr;
+}
+
+#m-section #m-pane-1[data-search="open"] > header {
+    height: 96px;
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 8px;
+}
+
+#m-pane-1[data-search="open"] .m-search {
+    display: flex;
+}
+
+#m-search-toggle[aria-expanded="true"] {
+    background: var(--bg-selected);
+}

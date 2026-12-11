@@ -1,0 +1,9 @@
+/* Itens da lista não encolhem: quem rola é o próprio contêiner.
+
+   ORDEM IMPORTA: este arquivo vem DEPOIS das views (kanban, tiles, dashboard,
+   text, gallery, table) e ANTES de calendar.css, de propósito. No arquivo único
+   original esta regra vinha depois de .m-empty, .m-kanban e demais views, e as
+   sobrescrevia. Se este arquivo for movido em index.html, o resultado muda. */
+.m-list > * {
+    flex-shrink: 0;
+}

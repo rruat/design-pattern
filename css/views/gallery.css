@@ -1,0 +1,60 @@
+/* View Galeria: grade de cards com imagem */
+.m-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.m-gallery-item {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: solid 1px var(--line-color);
+    border-radius: 16px;
+    background: var(--bg-surface);
+}
+
+.m-gallery-item.is-selected {
+    border-color: #5f6368;
+}
+
+.m-gallery-media {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-hover-soft);
+    border-bottom: solid 1px var(--line-color);
+}
+
+.m-gallery-item.is-selected .m-gallery-media {
+    background: var(--bg-pressed);
+}
+
+.m-gallery-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+}
+
+.m-gallery-icon {
+    font-size: 36px;
+    color: #5f6368;
+}
+
+.m-gallery-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f1f1f;
+}
+
+.m-gallery-desc {
+    font-size: 12px;
+    color: #5f6368;
+}
+
+.m-gallery-item .m-action {
+    align-self: flex-start;
+    margin-top: 6px;
+}

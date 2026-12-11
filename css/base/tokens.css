@@ -1,0 +1,23 @@
+/* Tokens: variáveis globais de cor e linha. Altere aqui para trocar as cores de todo o sistema. */
+
+/* Cor única de todas as bordas e linhas: altere aqui */
+:root {
+    --line-color: #ccc;
+
+    /* Backgrounds: altere aqui para trocar as cores de superfícies e estados */
+    --bg-surface: #ffffff;          /* modais e superfícies de destaque */
+    --bg-hover: #0000001a;          /* hover em botões, linhas e itens */
+    --bg-hover-soft: #0000000d;     /* hover suave (listas e cards) */
+    --bg-hover-faint: #0000000a;    /* hover mínimo (barra de navegação) */
+    --bg-pressed: #e0e0e0;          /* item ativo/pressionado */
+    --bg-selected: #d3e3fd;         /* seleção e item ativo da navegação */
+    --bg-selected-strong: #a8c7fa;  /* seleção de evento no calendário */
+    --bg-primary: #1f1f1f;          /* botão principal */
+    --bg-primary-hover: #3c3c3c;
+    --bg-danger: #b3261e;           /* botão de ação destrutiva/saída */
+    --bg-danger-hover: #95200f;
+    --bg-table-head: #f1f1f1;       /* cabeçalho da tabela */
+    --bg-empty-icon: #f1f3f4;       /* ícone de tela vazia */
+    --bg-bar-fill: #5f6368;         /* preenchimento de barras */
+    --bg-scrim: rgba(0, 0, 0, 0.32); /* fundo escurecido do modal */
+}

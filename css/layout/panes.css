@@ -1,0 +1,120 @@
+/* Área principal e painéis: grade, divisores e modos 1, 2 e 3 */
+.m-main {
+    display: grid;
+    grid-area: m-main;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+}
+
+/* Seção com os painéis: grade de 3 colunas (os modos trocam as colunas) */
+.m-main #m-section {
+    display: grid;
+    position: relative;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: var(--pane-1-w, minmax(260px, 1fr)) minmax(0, 1.2fr) var(--pane-3-w, minmax(220px, 0.8fr));
+    gap: 4px;
+}
+
+.m-main #m-section .m-pane {
+    display: grid;
+    grid-template-rows: 48px 1px 1fr;
+    border: solid 1px var(--line-color);
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.m-main #m-section .m-pane header {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 11px;
+}
+
+.m-main #m-section .m-pane .divider {
+    height: 1px;
+    width: 100%;
+    background: var(--line-color);
+}
+
+/* Modo 1: só o painel Lista */
+#m-section[data-layout="1"] {
+    grid-template-columns: 1fr;
+}
+
+#m-section[data-layout="1"] > :not(#m-pane-1) {
+    display: none;
+}
+
+/* Modo 2: Lista + Documento */
+#m-section[data-layout="2"] {
+    grid-template-columns: var(--pane-1-w, minmax(300px, 2fr)) minmax(0, 1fr);
+}
+
+#m-section[data-layout="2"] > #m-pane-3,
+#m-section[data-layout="2"] > #m-resizer-2 {
+    display: none;
+}
+
+/* O botão "Abrir propriedades" aparece sempre que o 2º painel está visível; some com o 3º aberto */
+#m-section[data-third="open"] #m-open-props {
+    display: none;
+}
+
+/* Modo 3: começa com Lista + Documento; o botão do Documento abre o terceiro painel */
+#m-section[data-layout="3"][data-third="closed"] {
+    grid-template-columns: var(--pane-1-w, minmax(300px, 2fr)) minmax(0, 1fr);
+}
+
+#m-section[data-layout="3"][data-third="closed"] > #m-pane-3,
+#m-section[data-layout="3"][data-third="closed"] > #m-resizer-2 {
+    display: none;
+}
+
+/* Painel de detalhes vazio: sem header nem divisória, só o conteúdo de estado vazio */
+.m-main #m-section #m-pane-2[data-empty="true"] {
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.m-main #m-section #m-pane-2[data-empty="true"] > header,
+.m-main #m-section #m-pane-2[data-empty="true"] > .divider {
+    display: none;
+}
+
+/* Painéis: a coluna ocupa só a largura do painel e nada vaza para fora dele */
+.m-pane {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Divisores arrastáveis entre os painéis (duplo clique reseta a largura) */
+.m-resizer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--pane-1-w, 300px) - 2px);
+    width: 8px;
+    cursor: col-resize;
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--line-color);
+    user-select: none;
+}
+
+#m-resizer-2 {
+    left: auto;
+    right: calc(var(--pane-3-w, 240px) - 2px);
+}
+
+.m-resizer::after {
+    content: "";
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--line-color);
+    box-shadow: 0 -4px 0 var(--line-color), 0 4px 0 var(--line-color);
+}

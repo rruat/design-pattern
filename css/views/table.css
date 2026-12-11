@@ -1,0 +1,97 @@
+/* View Tabela: cabeçalho cinza com ícones, linhas de 48px, divisórias verticais e marcação por ícone */
+.m-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.m-table th,
+.m-table td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: solid 1px var(--line-color);
+}
+
+.m-table th {
+    color: #5f6368;
+    font-weight: 500;
+    background: var(--bg-table-head);
+}
+
+/* Tabela dentro de um contorno; última linha sem divisor */
+.m-table-wrap {
+    border: solid 1px var(--line-color);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.m-table tr {
+    height: 48px;
+}
+
+.m-table th,
+.m-table td {
+    padding: 0 12px;
+    border-right: solid 1px var(--line-color);
+}
+
+.m-table th:last-child,
+.m-table td:last-child {
+    border-right: none;
+}
+
+.m-table tr:last-child td {
+    border-bottom: none;
+}
+
+.m-table .m-table-check {
+    width: 48px;
+    padding: 0;
+    text-align: center;
+}
+
+/* Ícone e texto do título alinhados ao centro vertical da célula */
+.m-table th,
+.m-table td {
+    vertical-align: middle;
+}
+
+.m-th-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    line-height: 16px;
+    color: #5f6368;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+.m-th-text {
+    display: inline-block;
+    line-height: 16px;
+    vertical-align: middle;
+}
+
+.m-check {
+    display: block;
+    margin: 0 auto;
+}
+
+/* Marcação por ícone (check_box / check_box_outline_blank) */
+.m-check {
+    font-size: 22px;
+    line-height: 1;
+    color: #5f6368;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.m-check[aria-pressed="true"] {
+    color: #1f1f1f;
+    font-variation-settings: 'FILL' 1;
+}

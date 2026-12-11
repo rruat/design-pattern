@@ -1,0 +1,72 @@
+/* Cabeçalho: ícone, título, busca geral (omnibar) e perfil */
+.m-header {
+    grid-area: m-header;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+}
+
+.m-header-icon {
+    font-size: 24px;
+    background: var(--bg-pressed);
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.m-title {
+    margin-left: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Omnibar no centro do header e perfil à direita */
+.m-omnibar {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(160px, calc(100% - 320px), 480px);
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    border: solid 1px var(--line-color);
+    border-radius: 18px;
+    color: #5f6368;
+}
+
+.m-omnibar input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    color: #1f1f1f;
+}
+
+.m-profile {
+    margin-left: auto;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: #5f6368;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.m-profile .material-symbols-outlined {
+    font-size: 32px;
+}
+
+.m-profile:hover {
+    background: var(--bg-hover);
+}

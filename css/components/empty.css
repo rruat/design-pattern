@@ -1,0 +1,40 @@
+/* Estado vazio: ícone em círculo, título e texto explicativo */
+.m-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    padding: 24px;
+}
+
+.m-empty-icon {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: var(--bg-empty-icon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.m-empty-icon .material-symbols-outlined {
+    font-size: 48px;
+    color: #5f6368;
+}
+
+.m-empty h3 {
+    font-size: 18px;
+    font-weight: 500;
+    color: #1f1f1f;
+}
+
+.m-empty p {
+    font-size: 14px;
+    color: #5f6368;
+    max-width: 240px;
+    line-height: 1.5;
+}
